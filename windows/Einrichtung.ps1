@@ -55,7 +55,7 @@ function Richte-AutostartEin {
     Gut "Autostart fuer $benutzer eingerichtet: $($eintrag.Name)"
   }
 
-  # Anzeigeskalierung pruefen. Bei 150 % meldet der Browser nur 1280x720, und
+  # Anzeigeskalierung pruefen. Bei 150 % meldet der Browser nur 1280x800, und
   # saemtliche Millimeter-Masse der Oberflaeche verschieben sich. Die
   # Einstellung gehoert dem Benutzer - deshalb in diesem Teil.
   $dpi = (Get-ItemProperty 'HKCU:\Control Panel\Desktop' -Name LogPixels -ErrorAction SilentlyContinue).LogPixels

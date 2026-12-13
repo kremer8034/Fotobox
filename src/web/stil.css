@@ -372,6 +372,7 @@ button {
 }
 
 .galerie-kachel {
+  position: relative;
   display: block;
   padding: calc(1.5 * var(--mm));
   background: var(--flaeche);
@@ -820,7 +821,7 @@ button {
 /*
  * E-Mail-Eingabe mit eigener Bildschirmtastatur.
  *
- * Rechnung fuer 174 mm Bauhoehe: 14 mm oben (Schlossecke plus 4 mm Abstand), Kopfzeile 25 mm,
+ * Rechnung fuer 174 mm Bauhoehe: 14 mm oben (die Tippflaeche des Schlosses), Kopfzeile 25 mm,
  * Einwilligung 16 mm, fuenf Tastenreihen zu 15 mm mit 4 mm Abstand (91 mm),
  * 5 mm unten - zusammen rund 159 mm, der Rest bleibt fuer eine Fehlerzeile.
  * Zehn Tasten nebeneinander sind je rund 26 mm breit.
@@ -830,7 +831,7 @@ button {
   inset: 0;
   background: var(--grund);
   padding: var(--rand-sicher);
-  /* Oben mehr Abstand: Die obere rechte Ecke gehoert dem Schloss (10 x 10 mm).
+  /* Oben mehr Abstand: Die obere rechte Ecke gehoert dem Schloss (14 x 14 mm).
      Stuende "Senden" dort, fiele ein Tipper auf die Ecke ins Schloss - das
      nur auf langes Druecken reagiert - und der Knopf taete scheinbar nichts. */
   padding-top: calc(14 * var(--mm));
@@ -1466,7 +1467,6 @@ html.admin .knopf--riesig {
   font-size: 1rem;
 }
 
-
 .admin-huelle {
   display: grid;
   grid-template-columns: 13rem 1fr;
@@ -1528,7 +1528,7 @@ html.admin .knopf--riesig {
 .feld select,
 .feld textarea {
   background: var(--grund);
-  border: 1px solid var(--flaeche-hell);
+  border: 1px solid var(--kante);
   border-radius: 0.35rem;
   color: var(--schrift);
   padding: 0.45rem 0.6rem;
@@ -1578,7 +1578,7 @@ table.liste td {
 }
 
 /*
- * Jeder Zustand bekommt seine Farbe. Vorher hatten nur drei von sechs eine -
+ * Jeder Zustand bekommt seine Farbe. Vorher hatten nur drei eine -
  * "entwurf" und "startbereit" sahen in der Liste gleich aus wie
  * "abgeschlossen", obwohl das der Unterschied zwischen "noch nichts fertig"
  * und "der Abend ist gelaufen" ist.
@@ -1612,7 +1612,7 @@ table.liste td {
   min-width: 8rem;
 }
 
-.kennzahl__wert { font-size: 1.5rem; font-weight: 700; }
+.kennzahl__wert { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .kennzahl__name { font-size: 0.72rem; color: var(--schrift-leise); }
 
 /* -------------------------------------------------------- Admin: Reiter */
@@ -1706,12 +1706,6 @@ html.admin input[type='color'] {
   border-radius: 0.35rem;
 }
 
-.feld input,
-.feld select,
-.feld textarea {
-  border-color: var(--kante);
-}
-
 .feld input:focus,
 .feld select:focus,
 .feld textarea:focus {
@@ -1723,10 +1717,6 @@ html.admin input[type='color'] {
    uebereinander vergleichen kann statt sie zu lesen. */
 .zahl {
   text-align: right;
-  font-variant-numeric: tabular-nums;
-}
-
-.kennzahl__wert {
   font-variant-numeric: tabular-nums;
 }
 
@@ -2076,10 +2066,6 @@ html.handy-ansicht body {
 }
 
 /* Servicemenue-Galerie: herausgenommene Fotos bleiben sichtbar, aber gedaempft. */
-.galerie-kachel {
-  position: relative;
-}
-
 .galerie-kachel--verborgen .galerie-kachel__bild {
   opacity: 0.35;
 }
@@ -2112,8 +2098,9 @@ html.handy-ansicht body {
   font-weight: 600;
 }
 
-/* Verwaltung: Filterbibliothek. */
-.filter-raster {
+/* Verwaltung: Filterbibliothek. Eigene Klasse - "filter-raster" ist die
+   Filterauswahl am Kiosk, und beide erbten vorher die Regeln der anderen. */
+.filter-bibliothek {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
   gap: 1rem;

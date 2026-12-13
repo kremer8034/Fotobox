@@ -57,6 +57,10 @@ ihn auf der Box verstehst.
 - **Vorlagen-Bibliothek:** Die Fotozahl auf der Kachel zählt ausgeblendete
   Foto-Ebenen nicht mehr mit – wie Kiosk und Veranstaltung.
 - Filternamen am Kiosk mit Umlaut: „Schwarzweiß“ und „Kühl“.
+- **Diashow auf dem Raspberry Pi:** Die Warteseite und die Anleitung nennen
+  jetzt den richtigen Grund, wenn die Diashow nicht startet – die Galerie im
+  WLAN muss an sein (mit `192.168.254.1` auch das Captive Portal). Ist nur der
+  Diashow-Schalter aus, sagt das die Diashow-Seite selbst.
 - Aufgeräumt: zwei interne Einstellungen ohne Wirkung, ein nicht mehr
   benutzter Zähler und Programmteile, die seit früheren Versionen nirgends
   mehr aufgerufen wurden; veraltete Hinweise im Code und in der

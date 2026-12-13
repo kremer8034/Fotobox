@@ -84,6 +84,7 @@ siehe unten.
 
 | Was du siehst | Was hilft |
 | --- | --- |
-| Dauerhaft „Die Diashow startet gleich“ | Läuft die Box? Ist die Diashow „Auf einem zweiten Bildschirm“ an? Stimmt die Adresse unten auf der Seite? Ist der Pi im WLAN der Box (Symbol oben rechts im Desktop – dafür kurz Alt + F4)? |
+| Dauerhaft „Die Diashow startet gleich“ | Läuft die Box? Ist bei der Veranstaltung die **Galerie im WLAN** an (mit der Adresse `192.168.254.1/diashow` außerdem das Captive Portal)? Stimmt die Adresse unten auf der Seite? Ist der Pi im WLAN der Box (Symbol oben rechts im Desktop – dafür kurz Alt + F4)? |
+| „Die Diashow ist bei dieser Feier nicht eingeschaltet“ | In der Verwaltung bei der Veranstaltung die Diashow „Auf einem zweiten Bildschirm“ einschalten – der Pi zeigt sie dann von selbst. |
 | Der Desktop erscheint, aber keine Diashow | Terminal öffnen, `fotobox-diashow start` eintippen – eine Fehlermeldung zeigt, was fehlt. |
 | Anmeldebildschirm statt Desktop | Terminal öffnen, `sudo raspi-config` → *System Options* → *Boot / Auto Login* → *Desktop Autologin*. |

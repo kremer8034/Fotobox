@@ -53,7 +53,7 @@ export function FilterSeite() {
       </p>
       {meldung && <div className="hinweis-fest">{meldung}</div>}
 
-      <div className="filter-raster">
+      <div className="filter-bibliothek">
         {filter.map((f) => (
           <div className="karte filter-kachel" key={f.id}>
             <img src={`/api/admin/filter/${f.id}/vorschau.jpg?t=${stand}`} alt="" />
