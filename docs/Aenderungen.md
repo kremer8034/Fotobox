@@ -61,6 +61,12 @@ ihn auf der Box verstehst.
   jetzt den richtigen Grund, wenn die Diashow nicht startet – die Galerie im
   WLAN muss an sein (mit `192.168.254.1` auch das Captive Portal). Ist nur der
   Diashow-Schalter aus, sagt das die Diashow-Seite selbst.
+- **Kiosk schließen:** Die Rückfrage nennt jetzt das Desktop-Symbol, das es
+  wirklich gibt („Fotobox starten“).
+- **Anleitungen** an die aktuelle Verwaltung angepasst: Reiter und
+  Knopfnamen der Veranstaltung, Schloss eine Sekunde halten, Kamera-Störung,
+  Störungstest über den Task-Manager, Deinstallation entfernt auch die
+  Portal-Freigaben.
 - Aufgeräumt: zwei interne Einstellungen ohne Wirkung, ein nicht mehr
   benutzter Zähler und Programmteile, die seit früheren Versionen nirgends
   mehr aufgerufen wurden; veraltete Hinweise im Code und in der

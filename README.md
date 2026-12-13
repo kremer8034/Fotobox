@@ -127,7 +127,9 @@ Papier“), nicht als Fehlercode.
 **Vorlagen und Filter**
 - **Vorlagen-Editor** mit freiem Ebenenstapel aus Bild-, Foto- und
   Textebenen. Ein Rahmen kann über dem Foto und unter dem Logo liegen.
-- **Text** mit eigener Schrift (TTF/OTF), **fett** und *kursiv* und den
+- **Text** mit eigener Schrift (TTF/OTF) oder einer der drei
+  Hochzeitsschriften ab Werk (Great Vibes, Parisienne, Pinyon Script),
+  **fett** und *kursiv* und den
   Platzhaltern `{veranstaltung}`, `{datum}`, `{uhrzeit}`, `{nummer}`.
   Dieselbe Vorlage passt damit auf jede Feier.
 - **Filter**: über 20 eingebaute, von Schwarzweiß bis Pop-Art, dazu eigene
@@ -173,7 +175,7 @@ Papier“), nicht als Fehlercode.
 | Teil | Modell | Hinweis |
 |---|---|---|
 | PC | Windows 11, z. B. Intel N100 | Anzeigeskalierung **100 %** |
-| Bildschirm | 14″-Touchscreen, 1920 × 1080 | |
+| Bildschirm | 14″-Touchscreen, 1920 × 1200 | |
 | Kamera | Canon EOS 600D über **digiCamControl** | Netzteil mit Dummy-Akku, M-Modus |
 | Drucker | DNP DS-RX1HS | Treiber mit ICC-Farbprofil |
 | WLAN (optional) | Vonets VAP11N-300 oder Reise-Router | nur für Handy-Galerie und E-Mail |
@@ -241,8 +243,6 @@ dabei über seine mobilen Daten online.
 
 - Eigener Menüpunkt **„WLAN & Portal“** mit Schalter An/Aus. **Standardmäßig
   aus**; dann läuft die Box genau wie bisher.
-- Mit drei Hochzeits-Schreibschriften ab Werk (Great Vibes, Parisienne,
-  Pinyon Script) im Vorlagen-Editor.
 - Startbildschirm, Galerie am Touchscreen und Aushang zeigen statt eines
   QR-Codes eine kurze Anleitung mit dem Namen des WLANs.
 - Die **Selbstdiagnose** prüft Kabel, Adresse, Vonets, einen zweiten

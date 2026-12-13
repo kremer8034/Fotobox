@@ -52,7 +52,7 @@ Kalibrierung) steht in der
 | Daten | `C:\Users\Public\Fotobox-Daten` – Veranstaltungen, Fotos, Vorlagen, Einstellungen |
 | Autostart | Server und Kiosk starten beim Anmelden des Benutzers, der das Setup gestartet hat |
 | Firewall | eine Freigabe für Port 8787 (für die Handy-Galerie; gilt in jedem Netzwerkprofil, offen nur bei eingeschalteter Galerie) |
-| Windows | Bildschirm, Standby und Ruhezustand am Netzteil aus; keine Update-Neustarts, solange jemand angemeldet ist |
+| Windows | Bildschirm, Standby und Ruhezustand am Netzteil aus; selektives USB-Energiesparen aus (damit die Kamera erreichbar bleibt); keine Update-Neustarts, solange jemand angemeldet ist |
 | Desktop | **„Fotobox starten“** (startet Server und Kiosk, soweit sie nicht laufen) und **„Fotobox Verwaltung“** |
 | Startmenü | dieselben beiden, dazu „Fotobox beenden“, „Nur den Server starten“, Datenordner, Anleitungen |
 
@@ -168,7 +168,8 @@ ebenfalls, veröffentlicht sie aber nicht: Sie liegt dann beim Lauf (Reiter
 ## Deinstallieren
 
 Startmenü → Fotobox → **„Fotobox deinstallieren“** (oder Windows-Einstellungen →
-Apps). Entfernt werden Programm, Autostart und Firewall-Freigabe. **Der
+Apps). Entfernt werden Programm, Autostart und die Firewall-Freigaben (Galerie
+und, falls eingerichtet, Captive Portal). **Der
 Datenordner `C:\Users\Public\Fotobox-Daten` bleibt stehen** – wer ihn nicht
 mehr braucht, löscht ihn von Hand.
 
