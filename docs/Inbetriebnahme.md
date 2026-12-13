@@ -25,8 +25,9 @@ Node.js), den Datenordner nach `C:\Users\Public\Fotobox-Daten`,
 richtet den Autostart für den angemeldeten Benutzer ein, legt die
 Firewall-Freigabe für Port 8787 (für alle Netzwerkprofile; offen nur bei eingeschalteter Galerie) an, schaltet
 Energiesparen am Netzteil und das selektive USB-Energiesparen ab (damit die
-Kamera erreichbar bleibt) und unterdrückt Update-Neustarts bei angemeldeten
-Benutzern. Einzelheiten: [Installation und Updates](Installation-und-Updates.md).
+Kamera erreichbar bleibt), unterdrückt Update-Neustarts bei angemeldeten
+Benutzern und schaltet die Touch-Gesten ab, mit denen Gäste den Kiosk
+wegwischen könnten (ab dem nächsten Neustart). Einzelheiten: [Installation und Updates](Installation-und-Updates.md).
 
 **Die Box braucht dafür kein Internet.**
 
@@ -200,6 +201,8 @@ Jeweils mitten in einer laufenden Sitzung:
 | Druckerklappe öffnen | Wie oben, mit passendem Text. |
 | Im Task-Manager den Prozess „Node.js“ (node.exe) beenden | Startet nach wenigen Sekunden selbst neu, Event und Zähler unversehrt. (Das minimierte Fenster „Fotobox Server“ dagegen nicht schließen: Darin läuft die Neustart-Schleife selbst.) |
 | Stromstecker ziehen | Nach dem Einschalten fährt die Box in den Kiosk zurück. |
+| Mit drei Fingern nach unten wischen, vom linken und vom rechten Bildschirmrand hereinwischen | Nichts passiert, der Kiosk bleibt im Vollbild. Erst nach einem Neustart seit der Installation. |
+| Vom unteren Bildschirmrand hereinwischen | Sollte nichts passieren. Erscheint doch Startmenü oder Taskleiste, kann Windows 11 diese Geste nicht per Einstellung abschalten – dann bitte melden. |
 
 Damit der letzte Punkt funktioniert, im BIOS **„nach Stromrückkehr
 einschalten"** aktivieren.

@@ -55,6 +55,11 @@ $regeln = @(Get-NetFirewallRule -DisplayName 'Fotobox Galerie' -ErrorAction Sile
 Pruefe ($regeln.Count -eq 1) "genau eine Firewall-Regel (gefunden: $($regeln.Count))"
 # Bis 1.0.4 nur "Privat" - Windows 11 stuft neue WLANs aber als "Oeffentlich" ein.
 Pruefe ($regeln.Count -eq 1 -and "$($regeln[0].Profile)" -eq 'Any') "Firewall-Regel gilt fuer alle Netzwerkprofile (ist: $($regeln[0].Profile))"
+# Gesten, mit denen Gaeste den Kiosk verlassen koennten.
+$rand = (Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\EdgeUI' -Name AllowEdgeSwipe -ErrorAction SilentlyContinue).AllowEdgeSwipe
+Pruefe ($rand -eq 0) "Wischen vom Bildschirmrand abgeschaltet (ist: $rand)"
+$finger = (Get-ItemProperty 'HKCU:\Control Panel\Desktop' -Name TouchGestureSetting -ErrorAction SilentlyContinue).TouchGestureSetting
+Pruefe ($finger -eq 0) "Drei- und Vier-Finger-Gesten abgeschaltet (ist: $finger)"
 
 Write-Host "`n=== 2. Server wie auf der Box (mit Mock-Hardware)"
 # Die Autostart-Aufgabe braucht eine Anmeldung am Bildschirm, die es hier nicht
@@ -321,6 +326,10 @@ Pruefe (-not (Test-Path "$programm\dist")) 'Programm entfernt'
 Pruefe ($null -eq (Get-ScheduledTask -TaskName 'Fotobox Server' -ErrorAction SilentlyContinue)) 'Autostart entfernt'
 Pruefe (@(Get-NetFirewallRule -DisplayName 'Fotobox Galerie' -ErrorAction SilentlyContinue).Count -eq 0) 'Firewall-Regel entfernt'
 Pruefe (@(Get-NetFirewallRule -Group 'Fotobox Portal' -ErrorAction SilentlyContinue).Count -eq 0) 'Firewall-Freigaben des Portals entfernt'
+$rand = (Get-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\EdgeUI' -Name AllowEdgeSwipe -ErrorAction SilentlyContinue).AllowEdgeSwipe
+Pruefe ($null -eq $rand) "Sperre fuer das Wischen vom Rand entfernt (ist: $rand)"
+$finger = (Get-ItemProperty 'HKCU:\Control Panel\Desktop' -Name TouchGestureSetting -ErrorAction SilentlyContinue).TouchGestureSetting
+Pruefe ($finger -eq 1) "Drei- und Vier-Finger-Gesten wieder an (ist: $finger)"
 Pruefe (Test-Path "$daten\fotobox.db") 'Daten bleiben erhalten'
 
 if ($fehler.Count -gt 0) {

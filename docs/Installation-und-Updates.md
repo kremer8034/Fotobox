@@ -53,6 +53,7 @@ Kalibrierung) steht in der
 | Autostart | Server und Kiosk starten beim Anmelden des Benutzers, der das Setup gestartet hat |
 | Firewall | eine Freigabe für Port 8787 (für die Handy-Galerie; gilt in jedem Netzwerkprofil, offen nur bei eingeschalteter Galerie) |
 | Windows | Bildschirm, Standby und Ruhezustand am Netzteil aus; selektives USB-Energiesparen aus (damit die Kamera erreichbar bleibt); keine Update-Neustarts, solange jemand angemeldet ist |
+| Touch-Gesten | Wischen vom linken und rechten Bildschirmrand aus (für alle Benutzer) und Drei- und Vier-Finger-Gesten aus (für den Benutzer, der das Setup gestartet hat) – damit Gäste den Kiosk nicht wegwischen. Wirkt ab dem nächsten Neustart. |
 | Desktop | **„Fotobox starten“** (startet Server und Kiosk, soweit sie nicht laufen) und **„Fotobox Verwaltung“** |
 | Startmenü | dieselben beiden, dazu „Fotobox beenden“, „Nur den Server starten“, Datenordner, Anleitungen |
 
@@ -169,7 +170,8 @@ ebenfalls, veröffentlicht sie aber nicht: Sie liegt dann beim Lauf (Reiter
 
 Startmenü → Fotobox → **„Fotobox deinstallieren“** (oder Windows-Einstellungen →
 Apps). Entfernt werden Programm, Autostart und die Firewall-Freigaben (Galerie
-und, falls eingerichtet, Captive Portal). **Der
+und, falls eingerichtet, Captive Portal); die Touch-Gesten sind danach wieder
+an. **Der
 Datenordner `C:\Users\Public\Fotobox-Daten` bleibt stehen** – wer ihn nicht
 mehr braucht, löscht ihn von Hand.
 

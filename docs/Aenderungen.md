@@ -4,6 +4,15 @@ Was sich von Version zu Version ändert. Der Abschnitt einer Version erscheint
 beim Update in der Verwaltung unter „Software“ – also so schreiben, dass du
 ihn auf der Box verstehst.
 
+## 1.1.5
+
+- **Kiosk lässt sich nicht mehr wegwischen:** Auf dem Touchscreen konnten
+  Gäste – etwa Kinder, die mit der ganzen Hand auf den Bildschirm patschen –
+  den Kiosk verlassen: Drei Finger nach unten minimierten alle Fenster, vom
+  linken Rand kamen die Widgets, vom rechten das Benachrichtigungscenter. Das
+  Setup schaltet diese Gesten jetzt ab. Sie wirken ab dem nächsten Neustart
+  des PCs nach dem Update; die Deinstallation schaltet sie wieder ein.
+
 ## 1.1.4
 
 - **Lesbare Dateinamen bei der Übergabe:** Die Fotos auf dem Stick hießen
