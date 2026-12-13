@@ -4,7 +4,7 @@ Was sich von Version zu Version ändert. Der Abschnitt einer Version erscheint
 beim Update in der Verwaltung unter „Software“ – also so schreiben, dass du
 ihn auf der Box verstehst.
 
-## 1.1.5 (in Arbeit)
+## 1.1.5
 
 - **Kiosk lässt sich nicht mehr wegwischen:** Auf dem Touchscreen konnten
   Gäste – etwa Kinder, die mit der ganzen Hand auf den Bildschirm patschen –

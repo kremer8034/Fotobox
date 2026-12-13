@@ -94,9 +94,9 @@ Name: "{autodesktop}\Fotobox Verwaltung"; Filename: "{app}\windows\Verwaltung oe
 Name: "{autodesktop}\Fotobox starten"; Filename: "{app}\windows\Kiosk starten.bat"; WorkingDir: "{app}"; IconFilename: "{sys}\shell32.dll"; IconIndex: 137; Tasks: desktop
 
 [Run]
-; Firewall-Freigabe, Energiesparen aus, keine Update-Neustarts - braucht Adminrechte.
+; Firewall-Freigabe, Energiesparen aus, keine Update-Neustarts, kein Wischen vom Bildschirmrand - braucht Adminrechte.
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\windows\Einrichtung.ps1"" -Teil System -Projektordner ""{app}"""; Flags: runhidden waituntilterminated; StatusMsg: "Windows für die Fotobox einstellen …"
-; Autostart fuer den Benutzer, der an der Box angemeldet ist - nicht fuer das Administratorkonto.
+; Autostart und Drei-/Vier-Finger-Gesten aus fuer den Benutzer, der an der Box angemeldet ist - nicht fuer das Administratorkonto.
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\windows\Einrichtung.ps1"" -Teil Autostart -Projektordner ""{app}"""; Flags: runhidden waituntilterminated runasoriginaluser; StatusMsg: "Autostart einrichten …"
 ; Update: alles wieder starten wie vorher - auch bei einer stillen Installation aus der Verwaltung heraus.
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -File ""{app}\windows\Nach-Installation.ps1"" -Modus Update"; Flags: runhidden nowait runasoriginaluser; Check: WarUpdate
