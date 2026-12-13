@@ -4,12 +4,15 @@
 #
 #   -Teil Autostart   als der Benutzer, der an der Box angemeldet ist (ohne
 #                     Adminrechte): zwei Aufgaben "bei Anmeldung" fuer Server
-#                     und Kiosk, Pruefung der Anzeigeskalierung.
+#                     und Kiosk, Drei- und Vier-Finger-Gesten aus, Pruefung
+#                     der Anzeigeskalierung.
 #   -Teil System      mit Adminrechten: Firewall-Freigabe fuer die
 #                     Handy-Galerie, Energiesparen aus, keine Update-Neustarts
-#                     waehrend jemand angemeldet ist.
-#   -Teil Entfernen   mit Adminrechten: Aufgaben und Firewall-Regeln (Galerie
-#                     und Captive Portal) wieder weg (fuer die Deinstallation).
+#                     waehrend jemand angemeldet ist, Wischen vom
+#                     Bildschirmrand aus.
+#   -Teil Entfernen   mit Adminrechten: Aufgaben, Firewall-Regeln (Galerie
+#                     und Captive Portal) und Gesten-Sperren wieder weg (fuer
+#                     die Deinstallation).
 #   -Teil Alles       beides nacheinander (Vorgabe, fuer Installieren.bat).
 #
 # Der Installer ruft "Autostart" bewusst als urspruenglicher Benutzer auf:
@@ -54,6 +57,15 @@ function Richte-AutostartEin {
         -Principal $wer -Settings $einst -Force | Out-Null
     Gut "Autostart fuer $benutzer eingerichtet: $($eintrag.Name)"
   }
+
+  # Drei- und Vier-Finger-Gesten aus. Mit drei Fingern nach unten wischen
+  # minimiert alle Fenster - auch den Kiosk-Browser -, und der Desktop liegt
+  # offen. Das passiert schon, wenn ein Kind mit der ganzen Hand auf den
+  # Bildschirm patscht. Die Einstellung gehoert dem Benutzer (Einstellungen ->
+  # Bluetooth und Geraete -> Toucheingabe) und wirkt ab der naechsten
+  # Anmeldung.
+  Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name TouchGestureSetting -Type DWord -Value 0
+  Gut 'Drei- und Vier-Finger-Gesten abgeschaltet (ab der naechsten Anmeldung)'
 
   # Anzeigeskalierung pruefen. Bei 150 % meldet der Browser nur 1280x800, und
   # saemtliche Millimeter-Masse der Oberflaeche verschieben sich. Die
@@ -102,6 +114,17 @@ function Richte-SystemEin {
   New-Item -Path $au -Force | Out-Null
   Set-ItemProperty -Path $au -Name NoAutoRebootWithLoggedOnUsers -Type DWord -Value 1
   Gut 'Keine automatischen Update-Neustarts, solange jemand angemeldet ist'
+
+  # Kein Wischen vom Bildschirmrand: Von links kamen die Widgets (deren Links
+  # oeffnen einen Browser mit Adresszeile), von rechts das
+  # Benachrichtigungscenter - beides ueber dem Kiosk. Richtlinie "Wischen vom
+  # Rand zulassen" (EdgeUI), gilt fuer alle Benutzer der Box. Laut Berichten
+  # bleibt unter Windows 11 das Wischen vom unteren Rand (Startmenue) davon
+  # unberuehrt. Wirkt nach einem Neustart.
+  $rand = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\EdgeUI'
+  New-Item -Path $rand -Force | Out-Null
+  Set-ItemProperty -Path $rand -Name AllowEdgeSwipe -Type DWord -Value 0
+  Gut 'Wischen vom Bildschirmrand abgeschaltet (ab dem naechsten Neustart)'
 }
 
 function Entferne-Einrichtung {
@@ -114,6 +137,13 @@ function Entferne-Einrichtung {
   # Deinstallation offen.
   Get-NetFirewallRule -Group 'Fotobox Portal' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
   Gut 'Autostart und Firewall-Freigaben entfernt'
+
+  # Gesten wieder wie ab Werk. Die Finger-Gesten gehoeren dem Benutzer; laeuft
+  # die Deinstallation unter einem anderen Konto als die Box, bleiben sie dort
+  # aus und lassen sich unter Einstellungen -> Toucheingabe wieder einschalten.
+  Remove-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\EdgeUI' -Name AllowEdgeSwipe -ErrorAction SilentlyContinue
+  Set-ItemProperty -Path 'HKCU:\Control Panel\Desktop' -Name TouchGestureSetting -Type DWord -Value 1 -ErrorAction SilentlyContinue
+  Gut 'Touch-Gesten wieder eingeschaltet'
 }
 
 $istAdmin = ([Security.Principal.WindowsPrincipal] `

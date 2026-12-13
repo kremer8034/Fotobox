@@ -107,6 +107,10 @@ Du musst davon nichts tun — nur wissen, dass es passiert ist:
 - **Energiesparen aus:** Bildschirm und PC schlafen am Netzteil nicht ein, und
   Windows legt den USB-Anschluss der Kamera nicht schlafen.
 - **Keine Update-Neustarts**, solange jemand angemeldet ist.
+- **Touch-Gesten aus**, mit denen Gäste den Kiosk verlassen könnten: das
+  Wischen vom linken und rechten Bildschirmrand und die Drei- und
+  Vier-Finger-Gesten (etwa „alle Fenster minimieren“). Das wirkt ab dem
+  nächsten Neustart des PCs.
 - **Firewall-Freigabe** für die Handy-Galerie (in jedem Netzwerkprofil – Windows 11 stuft neue WLANs als „öffentlich“ ein).
 - **Desktop:** **„Fotobox starten“** (startet alles, was fehlt, und öffnet den
   Kiosk) und **„Fotobox Verwaltung“**.
