@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
+import { KALIBRIERUNG_GRENZEN as GRENZEN } from '../../shared/typen.js';
 
 interface Geraet {
   datenpfad: string;
@@ -102,33 +103,33 @@ export function GeraetSeite() {
           <Wert
             name="Versatz waagerecht (mm)"
             wert={k.versatzXMm}
-            min={-5}
-            max={5}
-            schritt={0.1}
+            min={GRENZEN.versatzMm.min}
+            max={GRENZEN.versatzMm.max}
+            schritt={GRENZEN.versatzMm.schritt}
             beiWechsel={(v) => void speichere({ kalibrierung: { ...k, versatzXMm: v } })}
           />
           <Wert
             name="Versatz senkrecht (mm)"
             wert={k.versatzYMm}
-            min={-5}
-            max={5}
-            schritt={0.1}
+            min={GRENZEN.versatzMm.min}
+            max={GRENZEN.versatzMm.max}
+            schritt={GRENZEN.versatzMm.schritt}
             beiWechsel={(v) => void speichere({ kalibrierung: { ...k, versatzYMm: v } })}
           />
           <Wert
             name="Skalierung waagerecht (%)"
             wert={k.skalierungXProzent}
-            min={95}
-            max={105}
-            schritt={0.1}
+            min={GRENZEN.skalierungProzent.min}
+            max={GRENZEN.skalierungProzent.max}
+            schritt={GRENZEN.skalierungProzent.schritt}
             beiWechsel={(v) => void speichere({ kalibrierung: { ...k, skalierungXProzent: v } })}
           />
           <Wert
             name="Skalierung senkrecht (%)"
             wert={k.skalierungYProzent}
-            min={95}
-            max={105}
-            schritt={0.1}
+            min={GRENZEN.skalierungProzent.min}
+            max={GRENZEN.skalierungProzent.max}
+            schritt={GRENZEN.skalierungProzent.schritt}
             beiWechsel={(v) => void speichere({ kalibrierung: { ...k, skalierungYProzent: v } })}
           />
         </div>
@@ -372,7 +373,7 @@ const AUFTRAG_STATUS: Record<string, string> = {
   laeuft: 'wird gesendet',
   gedruckt: 'an Windows übergeben',
   fehlgeschlagen: 'fehlgeschlagen',
-  verworfen: 'verworfen (Foto gelöscht)',
+  verworfen: 'verworfen',
 };
 
 const QUELLE: Record<string, string> = {

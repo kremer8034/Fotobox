@@ -15,6 +15,30 @@ ihn auf der Box verstehst.
   deshalb bekommen auch schon vorhandene Veranstaltungen bei einer erneuten
   Übergabe die neuen Namen. Vorher den alten Ordner auf dem Ziel löschen,
   sonst liegen die Fotos dort doppelt.
+- **„Wartende verwerfen“ verwirft wirklich:** Unter Gerät → Druckwarteschlange
+  verworfene Aufträge kamen beim nächsten „Fortsetzen“ oder „Papier
+  gewechselt“ doch aus dem Drucker. Jetzt bleiben sie verworfen und zählen
+  auch nicht mehr gegen das Druck-Limit.
+- **Gelöschtes Foto hält die Warteschlange nicht mehr an:** Hatte ein Foto
+  einen Fehldruck (etwa bei leerer Rolle) und löschte der Gast es danach am
+  Ergebnis, holte „Papier gewechselt“ den Auftrag ohne Druckdatei zurück. Der
+  Druck scheiterte, und die Warteschlange stand wieder. Jetzt wird auch der
+  Fehldruck verworfen.
+- **E-Mail-Adressen werden auch nach einem gescheiterten Versand gelöscht:**
+  Scheiterte ein Versand, bevor die Mail rausging, oder stürzte der Server
+  währenddessen ab, blieb die Adresse für immer gespeichert. Jetzt gilt auch
+  dafür die eingestellte Löschfrist.
+- **Starten nur mit Besitzer-PIN:** Ohne Besitzer-PIN kommt am Kiosk niemand
+  mehr in die Verwaltung, sobald eine Veranstaltung läuft. Der
+  Startbereit-Check meldete das zwar, ließ sich aber mit „Trotzdem weiter“
+  übergehen. Jetzt startet keine Veranstaltung ohne Besitzer-PIN.
+- **Speichern unter „Gerät“ setzt keine angehaltene Warteschlange mehr
+  fort:** Nur ein Wechsel des Druckers gibt sie frei. Vorher reichte es,
+  etwa die Mailadresse zu ändern.
+- Aufgeräumt: zwei interne Einstellungen ohne Wirkung, ein nicht mehr
+  benutzter Zähler und Programmteile, die seit früheren Versionen nirgends
+  mehr aufgerufen wurden; veraltete Hinweise im Code und in der
+  Inbetriebnahme korrigiert.
 
 ## 1.1.3
 

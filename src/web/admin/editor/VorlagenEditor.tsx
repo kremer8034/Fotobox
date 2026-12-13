@@ -139,8 +139,6 @@ export function VorlagenEditor({
     return () => window.removeEventListener('keydown', beiTaste);
   });
 
-  const quer = entwurf.canvas.breiteMm >= entwurf.canvas.hoeheMm;
-
   /*
    * Eigene Schriften. Die feste Auswahl kommt aus den geteilten Typen; hier
    * kommt dazu, was der Nutzer selbst hinzugefuegt hat. Damit die Vorschau sie

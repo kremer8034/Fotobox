@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process';
-import { createHash, randomUUID } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { copyFile, mkdir, readdir, readFile, stat, unlink, writeFile } from 'node:fs/promises';
 import { basename, extname, join } from 'node:path';
@@ -258,9 +258,4 @@ async function zaehleDateien(ordner: string): Promise<{ anzahl: number; bytes: n
   };
   await gehe(ordner);
   return { anzahl, bytes };
-}
-
-/** Nur zur Sicherheit: Pruefsumme einer Datei, falls einmal genauer verglichen werden soll. */
-export async function pruefsumme(pfad: string): Promise<string> {
-  return createHash('sha256').update(await readFile(pfad)).digest('hex');
 }

@@ -1,5 +1,6 @@
 import { holeDb } from './index.js';
 import {
+  KALIBRIERUNG_GRENZEN,
   KALIBRIERUNG_VORGABE,
   type Druckkalibrierung,
   type Geraeteeinstellungen,
@@ -106,10 +107,11 @@ export function schreibeGeraet(teil: Partial<Geraeteeinstellungen>): void {
 export function begrenzeKalibrierung(k: Druckkalibrierung): Druckkalibrierung {
   const klemme = (wert: number, min: number, max: number) =>
     Number.isFinite(wert) ? Math.min(max, Math.max(min, wert)) : 0;
+  const { versatzMm: v, skalierungProzent: s } = KALIBRIERUNG_GRENZEN;
   return {
-    versatzXMm: klemme(k.versatzXMm, -5, 5),
-    versatzYMm: klemme(k.versatzYMm, -5, 5),
-    skalierungXProzent: klemme(k.skalierungXProzent, 95, 105) || 100,
-    skalierungYProzent: klemme(k.skalierungYProzent, 95, 105) || 100,
+    versatzXMm: klemme(k.versatzXMm, v.min, v.max),
+    versatzYMm: klemme(k.versatzYMm, v.min, v.max),
+    skalierungXProzent: klemme(k.skalierungXProzent, s.min, s.max) || 100,
+    skalierungYProzent: klemme(k.skalierungYProzent, s.min, s.max) || 100,
   };
 }

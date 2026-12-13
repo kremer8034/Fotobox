@@ -13,16 +13,16 @@ import { PORTAL_ADRESSE } from '../portal/adresse.js';
 import type { Veranstaltung } from '../../shared/typen.js';
 
 /**
- * Zwei Zettel, die die Software je Veranstaltung erzeugt - bewusst getrennt,
- * weil sie unterschiedliche Leser haben:
+ * Zwei Zettel, bewusst getrennt, weil sie unterschiedliche Leser haben:
  *
- *  - Die Kurzanleitung fuer den Gastgeber wird in die Box gelegt: Betreuer-PIN,
- *    Papierwechsel, was die Stoerungshinweise bedeuten, Telefonnummer.
- *  - Der Aushang fuer die Gaeste wird aussen angeklebt: die beiden QR-Codes
- *    fuer WLAN und Galerie, sonst nichts. Auf dem Aushang darf keine PIN
- *    stehen - sonst lesen die Gaeste sie mit.
+ *  - Die Kurzanleitung fuer den Gastgeber, je Veranstaltung, wird in die Box
+ *    gelegt: Betreuer-PIN, Papierwechsel, was die Stoerungshinweise
+ *    bedeuten, Telefonnummer.
+ *  - Der Aushang fuer die Gaeste, fuer jede Feier derselbe, wird aussen
+ *    angeklebt: wie man ins offene WLAN kommt, dazu ein QR-Code als
+ *    Rueckweg zur Galerie. Auf dem Aushang darf keine PIN stehen - sonst
+ *    lesen die Gaeste sie mit.
  */
-
 
 export interface Unterlagenangaben {
   betreuerPin: string;
@@ -224,9 +224,9 @@ function zeichneKurzanleitung(
 
 /*
  * Der Aushang fuer die Gaeste - A4 hoch, im Stil der Kurzanleitung: dunkle
- * Kopfleiste, darunter je QR-Code eine grosse Karte mit Nummer und einem Satz.
- * Die Codes sind gut 6 cm gross, damit sie auch aus einem Meter Abstand und
- * bei schummrigem Licht scannen. Bewusst ohne PIN - den lesen die Gaeste.
+ * Kopfleiste, darunter die Anleitung fuers offene WLAN und der QR-Code als
+ * Rueckweg zur Galerie (siehe zeichnePortalAnleitung). Bewusst ohne PIN -
+ * den lesen die Gaeste.
  */
 function zeichneAushang(d: PDFKit.PDFDocument, wlanName: string | undefined, rueckfallQr: Buffer): void {
   const [breite, hoehe] = A4;

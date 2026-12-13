@@ -120,8 +120,9 @@ Papier“), nicht als Fehlercode.
   Link in der Handy-Galerie. Der **Aushang** für die Gäste gilt für jede Feier
   und liegt unter „WLAN & Portal“.
 - **Übergabe** an den Gastgeber: die Fotos (Originale, bearbeitete Fotos,
-  Layouts) auf einen USB-Stick, mit Prüfmarker. Druckdateien, Probelauf und
-  die Unterlagen der Box (Auslagen, Einstellungen) bleiben auf der Box.
+  Layouts) auf einen USB-Stick, mit Prüfmarker und mit Datum und Uhrzeit der
+  Aufnahme im Dateinamen. Druckdateien, Probelauf und die Unterlagen der Box
+  (Auslagen, Einstellungen) bleiben auf der Box.
 
 **Vorlagen und Filter**
 - **Vorlagen-Editor** mit freiem Ebenenstapel aus Bild-, Foto- und

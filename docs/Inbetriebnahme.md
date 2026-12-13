@@ -218,7 +218,7 @@ weiter drucken"** wählen. Die wartenden Aufträge laufen dann durch.
 | Live-Bild da, aber kein Foto | Grund steht in der Verwaltung unter dem Status und im Protokoll („Die Kamera hat nicht ausgelöst …“). Meist: Objektiv auf AF statt MF, Speicherkarte voll, gesperrt oder nicht drin. Ohne erkennbaren Grund startet die Box digiCamControl nach zwei Fehlschüssen selbst neu |
 | „Die Kamera macht sich bereit" bleibt stehen | Kamera eingeschlafen: an der Kamera die automatische Abschaltung auf **Aus** stellen; Auslöser kurz antippen weckt sie |
 | Druck kommt nicht | Grund unter Gerät → Druckwarteschlange ansehen; meist ist der falsche Drucker gewählt |
-| Ausdruck beschnitten | Kalibrierung fehlt, oder der Treiber skaliert trotz `noscale` |
+| Ausdruck beschnitten | Kalibrierung fehlt (Gerät → Druckkalibrierung), oder im DNP-Treiber ist eine Skalierung statt randlos eingestellt |
 | Galerie am Handy nicht erreichbar | Galerie im Event nicht eingeschaltet, oder Handy hängt in einem anderen WLAN |
 | Weiße Seite im Browser | Oberfläche nicht gebaut — `npm run build` nachholen |
 

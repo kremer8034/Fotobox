@@ -5,8 +5,8 @@ import type { FastifyInstance } from 'fastify';
 import QRCode from 'qrcode';
 import { holePortal } from '../portal/steuerung.js';
 import { z } from 'zod';
-import { holeAktivesEvent, holeEvent, setzeStatus } from '../fach/events.js';
-import { holeVorlage, listeVorlagen } from '../fach/vorlagen.js';
+import { holeAktivesEvent, holeEvent } from '../fach/events.js';
+import { holeVorlage } from '../fach/vorlagen.js';
 import { listeFilter } from '../fach/filter.js';
 import { leseGeraet } from '../db/geraet.js';
 import {

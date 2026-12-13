@@ -323,8 +323,6 @@ export const STATUS_WECHSEL: Record<EventStatus, string> = {
   archiviert: 'Archivieren',
 };
 
-export type Fokusverhalten = 'fest' | 'vor-jedem-foto';
-
 export interface EventEinstellungen {
   zeiten: Zeiten;
   toene: Toene;
@@ -346,14 +344,12 @@ export interface EventEinstellungen {
 
   startTitel: string;
   startUntertitel: string;
-  logoDatei?: string;
   farbeAkzent: string;
   /** Hintergrundbild des Startbildschirms (Dateiname im Ordner "hintergruende"), null = keins. */
   hintergrundDatei: string | null;
   /** Wie stark das Hintergrundbild abgedunkelt wird, damit Schrift und Knoepfe lesbar bleiben (0-80 %). */
   hintergrundAbdunkeln: number;
 
-  fokus: Fokusverhalten;
   einwilligungstext: string;
   /** Tage, nach denen erfasste E-Mail-Adressen automatisch geloescht werden. */
   emailLoeschfristTage: number;
@@ -399,7 +395,6 @@ export const EINSTELLUNGEN_VORGABE: EventEinstellungen = {
   farbeAkzent: '#c8963e',
   hintergrundDatei: null,
   hintergrundAbdunkeln: 35,
-  fokus: 'fest',
   // {loeschfrist} wird durch die eingestellte Zahl von Tagen ersetzt - der Text
   // hatte vorher "nach der Veranstaltung" versprochen, geloescht wurde aber
   // erst nach 30 Tagen. Eine Einwilligung muss stimmen.
@@ -428,7 +423,6 @@ export interface Veranstaltung {
   galerieToken: string;
   statusToken: string;
   betreuerPinHash: string | null;
-  materialVerbraucht: number;
   probelauf: boolean;
   erstellt: string;
   geschlossenAm: string | null;
@@ -439,24 +433,6 @@ export interface Veranstaltung {
 // Sitzungen, Ausgaben, Druck
 // ---------------------------------------------------------------------------
 
-export interface Sitzung {
-  id: string;
-  eventId: string;
-  vorlageId: string;
-  filterId: string | null;
-  gestartet: string;
-  beendet: string | null;
-  istTest: boolean;
-}
-
-export interface Foto {
-  id: string;
-  sitzungId: string;
-  ebeneIndex: number;
-  pfadOriginal: string;
-  pfadBearbeitet: string | null;
-}
-
 export interface Ausgabe {
   id: string;
   sitzungId: string;
@@ -466,7 +442,8 @@ export interface Ausgabe {
 }
 
 export type DruckQuelle = 'kiosk' | 'galerie' | 'servicemenue' | 'testdruck';
-export type DruckStatus = 'wartend' | 'laeuft' | 'gedruckt' | 'fehlgeschlagen';
+/** "verworfen": wird nie gedruckt - von Hand verworfen oder das Foto wurde geloescht. */
+export type DruckStatus = 'wartend' | 'laeuft' | 'gedruckt' | 'fehlgeschlagen' | 'verworfen';
 
 export interface Druckauftrag {
   id: string;

@@ -201,6 +201,29 @@ describe('Datenschutz', () => {
     expect(liste.some((a) => a.adresse === 'anna@web.de')).toBe(true);
   });
 
+  it('auch nach einem Versand, der schon vor dem Senden scheiterte', async () => {
+    const sofort = { ...event, einstellungen: { ...event.einstellungen, emailLoeschfristTage: 0 } };
+    // Das Layout fehlt: Vorher blieb der Eintrag dann auf "wartend" - fuer immer, mit Adresse.
+    await expect(
+      versende(sofort, 'gina@web.de', join(tmpdir(), 'gibt-es-nicht.jpg'), 'g1', zugang, 'x', testTransport().fabrik),
+    ).rejects.toThrow();
+    const adressen = listeAdressen(event.id);
+    expect(adressen.some((a) => a.adresse === 'gina@web.de')).toBe(false);
+    expect(adressen.some((a) => a.status === 'wartend')).toBe(false);
+  });
+
+  it('raeumt einen Versand auf, der beim Absturz auf "wartend" stehen blieb', () => {
+    const alt = new Date(Date.now() - 31 * 24 * 3600_000).toISOString();
+    holeDb()
+      .prepare(
+        `INSERT INTO versand (id, event_id, kanal, ziel, einwilligung_am, einwilligung_text, status)
+         VALUES ('haengt1', ?, 'email', 'hans@web.de', ?, 'Wortlaut', 'wartend')`,
+      )
+      .run(event.id, alt);
+    expect(loescheAlteAdressen(event)).toBeGreaterThanOrEqual(1);
+    expect(listeAdressen(event.id).find((a) => a.id === 'haengt1')!.adresse).toBe('(geloescht)');
+  });
+
   it('Frist 0: die Adresse bleibt nicht liegen', async () => {
     const sofort = { ...event, einstellungen: { ...event.einstellungen, emailLoeschfristTage: 0 } };
     await versende(sofort, 'fritz@web.de', layout, 'f1', zugang, 'x', testTransport().fabrik);

@@ -55,6 +55,32 @@ describe('Foto am Ergebnis loeschen', () => {
     new Druckschleife(() => ({}) as never, () => undefined).fortsetzen('ev');
     expect(status()).toEqual({ status: 'verworfen', berechnen: 0 });
   });
+
+  it('verwirft auch Fehldrucke des Fotos - sonst holte "Papier gewechselt" sie ohne Druckdatei zurueck', async () => {
+    const { verwirfAuftraegeVon, Druckschleife } = await import('../fach/druckwarteschlange.js');
+    const id = reiheEin({ eventId: 'ev', ausgabeId: 'leer', pfadPdf: '/c.pdf', kopien: 1, quelle: 'kiosk', berechnen: true });
+    // Die Rolle war leer: Der Druck ist gescheitert und wartet aufs Nachholen.
+    holeDb().prepare("UPDATE druckauftraege SET status = 'fehlgeschlagen' WHERE id = ?").run(id);
+    expect(verwirfAuftraegeVon('leer')).toBe(1);
+    new Druckschleife(() => ({}) as never, () => undefined).fortsetzen('ev');
+    expect(holeDb().prepare('SELECT status FROM druckauftraege WHERE id = ?').get(id)).toEqual({ status: 'verworfen' });
+  });
+});
+
+describe('Wartende verwerfen (Verwaltung)', () => {
+  it('druckt die verworfenen Auftraege auch nach "Fortsetzen" nicht', async () => {
+    const { verwirfWartende, Druckschleife, blattVergeben } = await import('../fach/druckwarteschlange.js');
+    const id = reiheEin({ eventId: 'weg', ausgabeId: null, pfadPdf: '/d.pdf', kopien: 3, quelle: 'kiosk', berechnen: true });
+    expect(verwirfWartende()).toBeGreaterThanOrEqual(1);
+    const status = () => holeDb().prepare('SELECT status FROM druckauftraege WHERE id = ?').get(id);
+    expect(status()).toEqual({ status: 'verworfen' });
+    // Vorher standen sie auf "fehlgeschlagen" - und beides holte sie zurueck.
+    new Druckschleife(() => ({}) as never, () => undefined).fortsetzen('weg');
+    new Druckschleife(() => ({}) as never, () => undefined).fortsetzen(null);
+    expect(status()).toEqual({ status: 'verworfen' });
+    // Nie gedruckt: zaehlt nicht gegen das Druck-Limit.
+    expect(blattVergeben('weg')).toBe(0);
+  });
 });
 
 describe('Foto per E-Mail am Kiosk', () => {

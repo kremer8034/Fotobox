@@ -15,9 +15,6 @@ import {
 import sharp from 'sharp';
 import { PORTAL_ADRESSE, portalNetzEingerichtet } from '../portal/adresse.js';
 import { gleichePortalAb, holePortal } from '../portal/steuerung.js';
-
-/** Zustand der Portal-Dienste in diesem Augenblick - die Diagnose fragt mehrmals. */
-const portalZustand = () => holePortal()?.zustand() ?? null;
 import { leseRohdiagnose, portalDiagnose, richteNetzEin, setzeNetzZurueck, waehleAdapter } from '../portal/diagnose.js';
 import { leseGeraet, leseMailPasswort, schreibeGeraet, schreibeMailPasswort, begrenzeKalibrierung } from '../db/geraet.js';
 import {
@@ -56,7 +53,7 @@ import {
   verwirfWartende,
 } from '../fach/druckwarteschlange.js';
 import { eventpfade, wurzelpfade } from '../fach/pfade.js';
-import { hashePin, pruefePin } from '../fach/pin.js';
+import { hashePin } from '../fach/pin.js';
 import { baueLayout, layoutMasse } from '../bild/layout.js';
 import { schreibeDruckPdf } from '../bild/pdf.js';
 import { kalibrierTestbild, platzhalterFoto } from '../bild/testbilder.js';
@@ -99,6 +96,9 @@ import {
 } from '../fach/voreinstellungen.js';
 import { Aktualisierer, pruefeAufUpdate, type UpdateInfo } from '../fach/aktualisierung.js';
 import { VERSION } from '../version.js';
+
+/** Zustand der Portal-Dienste in diesem Augenblick - die Diagnose fragt mehrmals. */
+const portalZustand = () => holePortal()?.zustand() ?? null;
 
 /**
  * Admin-Routen. Ausschliesslich ueber 127.0.0.1 erreichbar - ein Gast im WLAN
@@ -253,7 +253,10 @@ export function registriereAdmin(app: FastifyInstance, betrieb: Betrieb, konfig:
     if (koerper.portalAktiv !== undefined) await gleichePortalAb();
     if (koerper.mail === null) schreibeMailPasswort(null);
     else if (koerper.mailPasswort) schreibeMailPasswort(koerper.mailPasswort);
-    betrieb.ladeTreiberNeu();
+    // Nur bei einem anderen Drucker: Neu laden gibt auch eine nach einem
+    // Fehldruck angehaltene Warteschlange frei - vorher schon, wenn jemand
+    // unter Geraet nur die Mailadresse oder die Speicherwarnung aenderte.
+    if (koerper.druckerName !== undefined) betrieb.ladeTreiberNeu();
     if (koerper.kamera) {
       try {
         await betrieb.kamera.setzeBelichtung(koerper.kamera);
@@ -332,7 +335,6 @@ export function registriereAdmin(app: FastifyInstance, betrieb: Betrieb, konfig:
     }
   });
 
-  /** Kalibrier-Testbild drucken. Zaehlt nicht in den Auslagenersatz. */
   /**
    * Was in der Druckwarteschlange los ist. Vorher sah man nur "Testbild in der
    * Warteschlange" - und nicht, dass die Schleife nach einem Fehldruck
@@ -353,6 +355,7 @@ export function registriereAdmin(app: FastifyInstance, betrieb: Betrieb, konfig:
 
   app.post('/api/admin/druck/verwerfen', async () => ({ verworfen: verwirfWartende() }));
 
+  /** Kalibrier-Testbild drucken. Zaehlt nicht in den Auslagenersatz. */
   app.post<{ Body: unknown }>('/api/admin/geraet/kalibrierdruck', async (anfrage, antwort) => {
     const koerper = z
       .object({ preset: z.enum(['10x15-quer', '10x15-hoch']).default('10x15-quer') })
@@ -815,6 +818,15 @@ export function registriereAdmin(app: FastifyInstance, betrieb: Betrieb, konfig:
           status: z.enum(['entwurf', 'startbereit', 'aktiv', 'abgeschlossen', 'archiviert']),
         })
         .parse(anfrage.body);
+      // Ohne Besitzer-PIN kaeme am Kiosk niemand mehr in die Verwaltung: Der
+      // Hinweis "Einrichtung fortsetzen" erscheint nur, solange keine
+      // Veranstaltung laeuft. Der Startbereit-Check meldet es zwar, liess
+      // sich aber mit "Trotzdem weiter" uebergehen.
+      if (koerper.status === 'aktiv' && !leseGeraet().besitzerPinHash) {
+        return antwort.code(409).send({
+          fehler: 'Erst unter „Gerät“ eine Besitzer-PIN festlegen – ohne sie kommt am Kiosk niemand mehr in die Verwaltung.',
+        });
+      }
       try {
         const vorher = holeEvent(anfrage.params.id)?.status;
         const event = setzeStatus(anfrage.params.id, koerper.status);
