@@ -55,9 +55,15 @@ export class DnsDienst {
     if (this.socket) return;
     const socket = createSocket('udp4');
     await new Promise<void>((fertig, fehler) => {
-      socket.once('error', fehler);
+      // Scheitert das Binden, den Socket schliessen - sonst blieb bei jedem
+      // neuen Versuch der Steuerung (alle fuenf Sekunden) einer offen.
+      const beiFehler = (f: Error) => {
+        socket.close();
+        fehler(f);
+      };
+      socket.once('error', beiFehler);
       socket.bind(this.port, this.adresse, () => {
-        socket.off('error', fehler);
+        socket.off('error', beiFehler);
         fertig();
       });
     });

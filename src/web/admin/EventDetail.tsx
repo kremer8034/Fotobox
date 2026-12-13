@@ -623,7 +623,8 @@ export function EventDetail({ id, navigiere }: { id: string; navigiere: (ziel: s
             <h2>Übergabe an den Gastgeber</h2>
             <p style={{ fontSize: '0.82rem', color: 'var(--schrift-leise)', marginTop: 0 }}>
               Kopiert die Fotos der Veranstaltung: Originale, bearbeitete Fotos, die fertigen Layouts
-              und das Gästebuch als PDF (mit den Grüßen, falls Gäste geschrieben haben). Druckdateien,
+              und das Gästebuch als PDF (mit den Grüßen, falls Gäste geschrieben haben). Die Fotos heißen
+              nach Datum und Uhrzeit der Aufnahme, etwa 2026-12-11_20-15-03_1.jpg. Druckdateien,
               Testfotos aus dem Probelauf und die Unterlagen der Box (Auslagen, Einstellungen) bleiben
               auf der Box. Erst wenn eine Markerdatei drüben ankommt und die Dateizahl stimmt, gilt die
               Kopie als vollständig.

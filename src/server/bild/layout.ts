@@ -160,7 +160,14 @@ async function rendereBild(
       fit: 'fill',
     });
     if (ebene.deckkraft !== undefined && ebene.deckkraft < 1) {
-      bild = bild.ensureAlpha(Math.max(0, Math.min(1, ebene.deckkraft)));
+      // Die Deckkraft wirkt auf den Alphakanal selbst. ensureAlpha(wert) allein
+      // setzt ihn nur bei Bildern ohne Transparenz - ein Logo als
+      // transparentes PNG kam so trotz eingestellter Deckkraft voll deckend
+      // in den Druck.
+      const deckkraft = Math.max(0, Math.min(1, ebene.deckkraft));
+      const { data, info } = await bild.ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+      for (let i = info.channels - 1; i < data.length; i += info.channels) data[i] = Math.round(data[i]! * deckkraft);
+      bild = sharp(data, { raw: { width: info.width, height: info.height, channels: info.channels } });
     }
     if (ebene.rotation) bild = bild.rotate(ebene.rotation, { background: '#00000000' });
     return await alsAuflage(bild, { links, oben, breite, hoehe }, masse);

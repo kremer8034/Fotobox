@@ -43,10 +43,10 @@ export function statusEintraege(z: Boxzustand): Eintrag[] {
     druckerOk
       ? { ampel: 'gut', text: 'Drucker in Ordnung' }
       : { ampel: 'fehler', text: z.druckerStoerung ?? 'Drucker meldet einen Fehler' },
-    // Meldet der Drucker selbst "Papier leer", gilt das - der Zaehler ist nur
-    // eine Schaetzung. Beide Zeilen nebeneinander ergaben vorher "Papier ist
-    // leer" in Rot und "Noch 700 Blatt" in Gruen, und niemand wusste, was
-    // stimmt.
+    // Meldet der Drucker "Papier leer", steht nur das da - der Vorrat ist
+    // zwischen zwei Abfragen nachgerechnet und hinkt hinterher. Beide Zeilen
+    // nebeneinander ergaben vorher "Papier ist leer" in Rot und "Noch 700
+    // Blatt" in Gruen, und niemand wusste, was stimmt.
     // Der Papierstand bleibt immer sichtbar - vor der Feier entscheidet er,
     // ob man die Rolle vorsorglich wechselt.
     z.stoerungArt === 'papier-leer'

@@ -35,6 +35,28 @@ ihn auf der Box verstehst.
 - **Speichern unter „Gerät“ setzt keine angehaltene Warteschlange mehr
   fort:** Nur ein Wechsel des Druckers gibt sie frei. Vorher reichte es,
   etwa die Mailadresse zu ändern.
+- **Deckkraft von Bildebenen wirkt auch bei transparenten PNGs:** Ein Logo
+  oder Wasserzeichen als transparentes PNG kam trotz eingestellter Deckkraft
+  voll deckend in den Druck. Der Vorlagen-Editor zeigt die Deckkraft jetzt
+  auch selbst an – vorher sah jedes Bild dort voll deckend aus.
+- **Handys bekommen im Portal-WLAN zuverlässig eine Adresse:** Kam ein Handy
+  nach über einer Stunde zurück und war seine alte Adresse inzwischen
+  vergeben, bot die Box sie ihm trotzdem wieder an – und das Handy kam nie
+  ins WLAN. Außerdem lässt ein belegter Anschluss (etwa durch den
+  Windows-Hotspot) keine offenen Verbindungen mehr zurück.
+- **Deinstallation räumt die Portal-Freigaben mit ab:** Die drei
+  Firewall-Freigaben des Captive Portals blieben bisher nach der
+  Deinstallation offen.
+- **Gerät:** Lehnt die Box eine Eingabe ab (etwa einen Absender ohne
+  Mailadresse), steht das jetzt da – vorher passierte scheinbar nichts. Die
+  Besitzer-PIN nimmt nur noch Ziffern an, wie das Tastenfeld am Kiosk.
+- **Übersicht:** „Speicher frei“ warnt ab der eingestellten Warnschwelle
+  (Gerät → Speicher) statt fest ab 10 GB.
+- **Neue Veranstaltung:** Das vorgeschlagene Datum war kurz nach Mitternacht
+  noch das von gestern.
+- **Vorlagen-Bibliothek:** Die Fotozahl auf der Kachel zählt ausgeblendete
+  Foto-Ebenen nicht mehr mit – wie Kiosk und Veranstaltung.
+- Filternamen am Kiosk mit Umlaut: „Schwarzweiß“ und „Kühl“.
 - Aufgeräumt: zwei interne Einstellungen ohne Wirkung, ein nicht mehr
   benutzter Zähler und Programmteile, die seit früheren Versionen nirgends
   mehr aufgerufen wurden; veraltete Hinweise im Code und in der

@@ -50,7 +50,7 @@ export function wendeRohAn(eingabe: Roh, op: RohOperation): Roh {
 }
 
 /** Graustufen (ein Kanal) oder mit Alphakanal auf drei Farbkanaele bringen. */
-function alsRgb(roh: Roh): Roh {
+export function alsRgb(roh: Roh): Roh {
   if (roh.channels === 3) return roh;
   const pixel = roh.width * roh.height;
   const data = Buffer.alloc(pixel * 3);

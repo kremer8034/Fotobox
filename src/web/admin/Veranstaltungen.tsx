@@ -14,7 +14,7 @@ interface EventZeile {
 export function Veranstaltungen({ navigiere }: { navigiere: (ziel: string) => void }) {
   const [events, setzeEvents] = useState<EventZeile[]>([]);
   const [name, setzeName] = useState('');
-  const [datum, setzeDatum] = useState(new Date().toISOString().slice(0, 10));
+  const [datum, setzeDatum] = useState(heuteOrtszeit);
   const [fehler, setzeFehler] = useState<string | null>(null);
   // Woher die Einstellungen der neuen Veranstaltung kommen: "" = Vorgaben,
   // "v:<id>" = Voreinstellung, "e:<id>" = wie eine bisherige Veranstaltung.
@@ -141,7 +141,7 @@ export function Veranstaltungen({ navigiere }: { navigiere: (ziel: string) => vo
             ))}
             {events.length === 0 && (
               <tr>
-                <td colSpan={7} style={{ color: 'var(--schrift-leise)' }}>
+                <td colSpan={6} style={{ color: 'var(--schrift-leise)' }}>
                   Noch keine Veranstaltung angelegt.
                 </td>
               </tr>
@@ -212,6 +212,16 @@ export function Veranstaltungen({ navigiere }: { navigiere: (ziel: string) => vo
       setzeFehler(u instanceof Error ? u.message : 'Hat nicht geklappt.');
     }
   }
+}
+
+/**
+ * Heute als JJJJ-MM-TT in Ortszeit. toISOString() rechnet in UTC - zwischen
+ * Mitternacht und ein, zwei Uhr stand dann noch das Datum von gestern da.
+ */
+function heuteOrtszeit(): string {
+  const d = new Date();
+  const z = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}`;
 }
 
 /** 2026-10-03 ist ein Datenbankwert. Auf dem Schirm steht 03.10.2026. */

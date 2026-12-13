@@ -333,11 +333,6 @@ button {
   border-color: var(--akzent);
 }
 
-.kachel--gewaehlt {
-  border-color: var(--akzent);
-  box-shadow: 0 0 calc(4 * var(--mm)) var(--akzent-schimmer);
-}
-
 /* Das Vorschaubild traegt die Kachel und bekommt deshalb den Platz. */
 .kachel__bild {
   flex: 1;
@@ -349,12 +344,6 @@ button {
      schwarze Balken in einer querformatigen Kachel. Jetzt sitzt sie einfach
      auf dem Kachelgrund. */
   background: transparent;
-}
-
-/* Beim Filter zaehlt der Farbeindruck, nicht der Bildausschnitt - deshalb
-   fuellend statt eingepasst. */
-.kachel__bild--fuellend {
-  object-fit: cover;
 }
 
 .kachel__name {
@@ -578,17 +567,6 @@ button {
   box-shadow: 0 0 calc(2 * var(--mm)) var(--akzent);
 }
 
-.bereitmachen {
-  position: absolute;
-  bottom: calc(10 * var(--mm));
-  font-size: 1.4rem;
-  font-weight: 700;
-  background: rgba(0, 0, 0, 0.55);
-  padding: calc(3 * var(--mm)) calc(6 * var(--mm));
-  border-radius: var(--radius);
-  text-align: center;
-}
-
 /*
  * Die Ansage waehrend der Aufnahme: gross und mittig auf dem Live-Bild,
  * halbtransparent hinterlegt. Rund 11 mm Schrift - aus zwei Metern lesbar.
@@ -715,13 +693,6 @@ button {
   left: calc(3 * var(--mm));
   z-index: 5;
   background: rgba(0, 0, 0, 0.55);
-}
-
-/* Die Bestaetigung ist eine Feststellung, kein Aufruf - deshalb ruhiger. */
-.bereitmachen--ruhig {
-  font-size: 1.1rem;
-  font-weight: 600;
-  background: rgba(0, 0, 0, 0.45);
 }
 
 /* Ergebnisseite: Bild oben, darunter die Knopfreihe. Bei 174 mm Bauhoehe

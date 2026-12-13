@@ -1,7 +1,7 @@
 import sharp, { type Sharp } from 'sharp';
 import { join } from 'node:path';
 import { ladeLut, wendeLutAn, type Lut } from './lut.js';
-import { istRohOperation, wendeRohAn, type Roh, type RohOperation } from './effekte.js';
+import { alsRgb, istRohOperation, wendeRohAn, type Roh, type RohOperation } from './effekte.js';
 import {
   FILTER_OHNE,
   type FilterOperation,
@@ -119,6 +119,9 @@ export async function wendeFilterAn(
   for (const schritt of rohSchritte) roh = wendeRohAn(roh, schritt);
   if (lutDatei) {
     const lut = await holeLut(kontext.lutOrdner, lutDatei);
+    // Die LUT rechnet mit drei Farbkanaelen. Nach "Graustufen" liefert sharp
+    // nur einen - dann las und schrieb sie quer ueber die Nachbarpixel.
+    if (roh.channels < 3) roh = alsRgb(roh);
     wendeLutAn(roh.data, roh.channels, lut);
   }
   let ergebnis = sharp(roh.data, {
@@ -288,7 +291,7 @@ export const EINGEBAUTE_FILTER: FilterPreset[] = [
   { id: FILTER_OHNE, name: 'Ohne Filter', operationen: [], eingebaut: true },
   {
     id: 'schwarzweiss',
-    name: 'Schwarzweiss',
+    name: 'Schwarzweiß',
     eingebaut: true,
     operationen: [{ op: 'graustufen' }, { op: 'kontrast', wert: 1.1 }],
   },
@@ -309,7 +312,7 @@ export const EINGEBAUTE_FILTER: FilterPreset[] = [
   },
   {
     id: 'kuehl',
-    name: 'Kuehl',
+    name: 'Kühl',
     eingebaut: true,
     operationen: [
       { op: 'farbmatrix', matrix: [0.92, 0, 0.02, 0, 1.0, 0.02, 0, 0.02, 1.1] },

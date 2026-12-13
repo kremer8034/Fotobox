@@ -11,7 +11,8 @@ import type { Vorlage } from './editor/typen.js';
  * die Vorlage nicht.
  */
 export function VorlagenSeite() {
-  const [vorlagen, setzeVorlagen] = useState<Vorlage[]>([]);
+  // "fotos" zaehlt der Server - nur sichtbare Foto-Ebenen, wie im Kiosk.
+  const [vorlagen, setzeVorlagen] = useState<(Vorlage & { fotos?: number })[]>([]);
   const [offen, setzeOffen] = useState<Vorlage | null>(null);
   const [meldung, setzeMeldung] = useState<string | null>(null);
 
@@ -54,7 +55,7 @@ export function VorlagenSeite() {
         */}
         <div className="vorlagen-raster" style={{ marginTop: '0.9rem' }}>
           {vorlagen.map((v) => {
-            const fotos = v.ebenen.filter((e) => e.typ === 'foto').length;
+            const fotos = v.fotos ?? v.ebenen.filter((e) => e.typ === 'foto' && e.sichtbar !== false).length;
             return (
               <div className="vorlagen-kachel" key={v.id}>
                 {/*
@@ -103,7 +104,7 @@ export function VorlagenSeite() {
   );
 
   async function lade() {
-    setzeVorlagen(await api.hole<Vorlage[]>('/api/admin/vorlagen'));
+    setzeVorlagen(await api.hole<(Vorlage & { fotos?: number })[]>('/api/admin/vorlagen'));
   }
 
   async function dupliziere(v: Vorlage) {

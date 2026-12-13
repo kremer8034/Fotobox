@@ -1112,7 +1112,12 @@ export function registriereAdmin(app: FastifyInstance, betrieb: Betrieb, konfig:
     },
   );
 
-  app.get('/api/admin/status', async () => ({ ...(await betrieb.status()), version: VERSION }));
+  app.get('/api/admin/status', async () => ({
+    ...(await betrieb.status()),
+    version: VERSION,
+    // Dieselbe Schwelle wie im Startbereit-Check - eingestellt unter Geraet.
+    speicherWarnungGb: leseGeraet().speicherWarnungGb,
+  }));
 
   /*
    * Software-Update - nur auf Knopfdruck des Besitzers, siehe

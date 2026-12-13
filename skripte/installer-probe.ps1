@@ -311,6 +311,8 @@ $log = Get-Content (Join-Path $PWD 'installation-2.log') -Raw -ErrorAction Silen
 Pruefe ($log -notmatch 'DeleteFile failed|RemoveDirectory failed|Failed to') 'keine gesperrten Dateien beim Austausch'
 
 Write-Host "`n=== 4. Deinstallation"
+# Eine Freigabe wie von "Netzwerk fuer das Portal einrichten" - die muss mit weg.
+New-NetFirewallRule -DisplayName 'Fotobox Portal Probe' -Group 'Fotobox Portal' -Direction Inbound -Action Allow -Protocol UDP -LocalPort 53 | Out-Null
 Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -like "$programm*" } | Stop-Process -Force
 $deinst = Get-ChildItem $programm -Filter 'unins*.exe' | Select-Object -First 1
 Pruefe ((Starte $deinst.FullName @('/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART')) -eq 0) 'Deinstallation endet ohne Fehler'
@@ -318,6 +320,7 @@ Start-Sleep 3
 Pruefe (-not (Test-Path "$programm\dist")) 'Programm entfernt'
 Pruefe ($null -eq (Get-ScheduledTask -TaskName 'Fotobox Server' -ErrorAction SilentlyContinue)) 'Autostart entfernt'
 Pruefe (@(Get-NetFirewallRule -DisplayName 'Fotobox Galerie' -ErrorAction SilentlyContinue).Count -eq 0) 'Firewall-Regel entfernt'
+Pruefe (@(Get-NetFirewallRule -Group 'Fotobox Portal' -ErrorAction SilentlyContinue).Count -eq 0) 'Firewall-Freigaben des Portals entfernt'
 Pruefe (Test-Path "$daten\fotobox.db") 'Daten bleiben erhalten'
 
 if ($fehler.Count -gt 0) {

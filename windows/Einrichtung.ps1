@@ -8,8 +8,8 @@
 #   -Teil System      mit Adminrechten: Firewall-Freigabe fuer die
 #                     Handy-Galerie, Energiesparen aus, keine Update-Neustarts
 #                     waehrend jemand angemeldet ist.
-#   -Teil Entfernen   mit Adminrechten: Aufgaben und Firewall-Regel wieder weg
-#                     (fuer die Deinstallation).
+#   -Teil Entfernen   mit Adminrechten: Aufgaben und Firewall-Regeln (Galerie
+#                     und Captive Portal) wieder weg (fuer die Deinstallation).
 #   -Teil Alles       beides nacheinander (Vorgabe, fuer Installieren.bat).
 #
 # Der Installer ruft "Autostart" bewusst als urspruenglicher Benutzer auf:
@@ -109,7 +109,11 @@ function Entferne-Einrichtung {
     Unregister-ScheduledTask -TaskName $name -Confirm:$false -ErrorAction SilentlyContinue
   }
   Get-NetFirewallRule -DisplayName $FIREWALL_NAME -ErrorAction SilentlyContinue | Remove-NetFirewallRule
-  Gut 'Autostart und Firewall-Freigabe entfernt'
+  # Die Freigaben des Captive Portals (Anschluesse 53, 67, 80) legt die
+  # Verwaltung unter "WLAN & Portal" an - sie blieben sonst nach der
+  # Deinstallation offen.
+  Get-NetFirewallRule -Group 'Fotobox Portal' -ErrorAction SilentlyContinue | Remove-NetFirewallRule
+  Gut 'Autostart und Firewall-Freigaben entfernt'
 }
 
 $istAdmin = ([Security.Principal.WindowsPrincipal] `

@@ -273,7 +273,15 @@ function Inhalt({ ebene, hoehePx }: { ebene: Ebene; hoehePx: number }) {
         src={`/medien/vorlage/${encodeURIComponent(ebene.datei ?? '')}`}
         alt=""
         draggable={false}
-        style={{ width: '100%', height: '100%', objectFit: 'fill', display: 'block', pointerEvents: 'none' }}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'fill',
+          display: 'block',
+          pointerEvents: 'none',
+          // Wie im Druck - vorher zeigte die Leinwand jedes Bild voll deckend.
+          opacity: ebene.deckkraft ?? 1,
+        }}
       />
     );
   }

@@ -11,9 +11,9 @@ import {
 
 /**
  * Geraeteeinstellungen liegen bewusst in einer eigenen Tabelle, nicht im Event:
- * Sie beschreiben die Box, nicht die Feier. Deshalb wandern Druckkalibrierung,
- * Kameraprofil und PIN-Hash auch nicht mit einem Event-Export auf einen anderen
- * Rechner.
+ * Sie beschreiben die Box, nicht die Feier. Deshalb stehen Druckkalibrierung,
+ * Kameraprofil und PIN-Hash weder in einer Veranstaltung noch in deren
+ * event.json, und eine Voreinstellung nimmt sie nicht mit.
  */
 
 const KAMERA_VORGABE: Kameraeinstellungen = { iso: '400', blende: '5.6', verschlusszeit: '1/125' };

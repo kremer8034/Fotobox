@@ -101,6 +101,22 @@ describe('Adressdienst (DHCP)', () => {
   it('ignoriert Muell', () => {
     expect(leseAnfrage(Buffer.from('kein dhcp'))).toBeNull();
   });
+
+  it('bietet eine abgelaufene, inzwischen vergebene Adresse nicht wieder an', () => {
+    const leases = new Leases();
+    const stunde = 3600_000;
+    const [a, b] = ['02:00:00:00:00:a1', '02:00:00:00:00:b2'];
+    expect(leases.bestaetige(a, '192.168.254.100', 0)).toBe(true);
+    // A war ueber eine Stunde weg - die Adresse ging an B.
+    expect(leases.bestaetige(b, '192.168.254.100', stunde + 1)).toBe(true);
+    // A kommt zurueck: Vorher bekam A die alte Adresse angeboten, die
+    // Bestaetigung scheiterte, und A kam nie zu einer Adresse.
+    const angebot = leases.zuteilen(a, null, stunde + 2);
+    expect(angebot).not.toBe('192.168.254.100');
+    expect(leases.bestaetige(a, angebot!, stunde + 2)).toBe(true);
+    // Mit noch gueltigem Lease behaelt ein Geraet seine Adresse.
+    expect(leases.zuteilen(b, null, stunde + 3)).toBe('192.168.254.100');
+  });
 });
 
 describe('Namensdienst (DNS)', () => {
@@ -137,6 +153,19 @@ describe('Namensdienst (DNS)', () => {
     await dienst.stoppe();
     // Der Dienst antwortet mit der Adresse, an der er lauscht - im Test 127.0.0.1.
     expect(dnsPacket.decode(antwort).answers?.[0]).toMatchObject({ data: '127.0.0.1' });
+  });
+
+  it('ist nach einem belegten Anschluss nicht halb gestartet', async () => {
+    const belegt = createSocket('udp4');
+    const port = await new Promise<number>((fertig) => belegt.bind(0, '127.0.0.1', () => fertig(belegt.address().port)));
+    const dienst = new DnsDienst('127.0.0.1', port);
+    await expect(dienst.starte()).rejects.toThrow();
+    expect(dienst.laeuft).toBe(false);
+    // Ist der Anschluss wieder frei, klappt der naechste Versuch.
+    await new Promise<void>((fertig) => belegt.close(() => fertig()));
+    await dienst.starte();
+    expect(dienst.laeuft).toBe(true);
+    await dienst.stoppe();
   });
 });
 
