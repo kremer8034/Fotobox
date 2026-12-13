@@ -41,6 +41,8 @@ CREATE TABLE IF NOT EXISTS events (
   betreuer_pin_hash   TEXT,
   -- Die Betreuer-PIN lesbar, nur fuer die Kurzanleitung (siehe merkeBetreuerPin).
   betreuer_pin        TEXT,
+  -- Ungenutzt: Rest der selbst gezaehlten Rollen (der Vorrat kommt heute vom
+  -- Drucker). Bleibt nur, weil SQLite Spalten nicht einfach entfernt.
   material_verbraucht INTEGER NOT NULL DEFAULT 0,
   probelauf           INTEGER NOT NULL DEFAULT 0,
   erstellt            TEXT NOT NULL,

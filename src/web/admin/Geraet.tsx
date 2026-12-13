@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { api } from '../api.js';
+import { KALIBRIERUNG_GRENZEN as GRENZEN } from '../../shared/typen.js';
 
 interface Geraet {
   datenpfad: string;
@@ -37,8 +38,8 @@ const KAMERA_BESCHRIFTUNG = {
  * Geraeteeinstellungen.
  *
  * Sie gehoeren zur Fotobox, nicht zur Veranstaltung: einmal einrichten und nie
- * wieder anfassen. Deshalb wandern Druckkalibrierung, Kameraprofil und PIN auch
- * nicht mit einem Event-Export auf einen anderen Rechner.
+ * wieder anfassen. Deshalb stehen Druckkalibrierung, Kameraprofil und PIN auch
+ * nicht in den Einstellungen einer Veranstaltung.
  */
 export function GeraetSeite() {
   const [geraet, setzeGeraet] = useState<Geraet | null>(null);
@@ -102,33 +103,33 @@ export function GeraetSeite() {
           <Wert
             name="Versatz waagerecht (mm)"
             wert={k.versatzXMm}
-            min={-5}
-            max={5}
-            schritt={0.1}
+            min={GRENZEN.versatzMm.min}
+            max={GRENZEN.versatzMm.max}
+            schritt={GRENZEN.versatzMm.schritt}
             beiWechsel={(v) => void speichere({ kalibrierung: { ...k, versatzXMm: v } })}
           />
           <Wert
             name="Versatz senkrecht (mm)"
             wert={k.versatzYMm}
-            min={-5}
-            max={5}
-            schritt={0.1}
+            min={GRENZEN.versatzMm.min}
+            max={GRENZEN.versatzMm.max}
+            schritt={GRENZEN.versatzMm.schritt}
             beiWechsel={(v) => void speichere({ kalibrierung: { ...k, versatzYMm: v } })}
           />
           <Wert
             name="Skalierung waagerecht (%)"
             wert={k.skalierungXProzent}
-            min={95}
-            max={105}
-            schritt={0.1}
+            min={GRENZEN.skalierungProzent.min}
+            max={GRENZEN.skalierungProzent.max}
+            schritt={GRENZEN.skalierungProzent.schritt}
             beiWechsel={(v) => void speichere({ kalibrierung: { ...k, skalierungXProzent: v } })}
           />
           <Wert
             name="Skalierung senkrecht (%)"
             wert={k.skalierungYProzent}
-            min={95}
-            max={105}
-            schritt={0.1}
+            min={GRENZEN.skalierungProzent.min}
+            max={GRENZEN.skalierungProzent.max}
+            schritt={GRENZEN.skalierungProzent.schritt}
             beiWechsel={(v) => void speichere({ kalibrierung: { ...k, skalierungYProzent: v } })}
           />
         </div>
@@ -203,25 +204,27 @@ export function GeraetSeite() {
         <h2>Besitzer-PIN</h2>
         <p style={{ fontSize: '0.82rem', color: 'var(--schrift-leise)', marginTop: 0 }}>
           {geraet.besitzerPinGesetzt
-            ? 'Gesetzt. Sie öffnet Verwaltung, Vollbild verlassen und Herunterfahren.'
+            ? 'Gesetzt. Sie öffnet Verwaltung, „Kiosk schließen“ und Herunterfahren.'
             : 'Noch nicht gesetzt — ohne sie lässt sich keine Veranstaltung starten.'}{' '}
           Es gibt bewusst keine ausgelieferte Standard-PIN.
         </p>
         <div className="zeile">
           <div className="feld feld--klein">
             <label>Neue PIN (4–8 Ziffern)</label>
+            {/* Nur Ziffern, wie bei der Betreuer-PIN: Mehr kann das Tastenfeld am Kiosk nicht eingeben. */}
             <input
               type="password"
               inputMode="numeric"
               autoComplete="new-password"
+              maxLength={8}
               value={pin}
-              onChange={(e) => setzePin(e.target.value)}
+              onChange={(e) => setzePin(e.target.value.replace(/\D/g, ''))}
             />
           </div>
           <button
             className="knopf knopf--neben"
-            disabled={pin.length < 4}
-            onClick={() => void speichere({ besitzerPin: pin }).then(() => setzePin(''))}
+            disabled={!/^\d{4,8}$/.test(pin)}
+            onClick={() => void speichere({ besitzerPin: pin }).then((ok) => ok && setzePin(''))}
           >
             PIN setzen
           </button>
@@ -256,15 +259,28 @@ export function GeraetSeite() {
     setzeGeraet(await api.hole<Geraet>('/api/admin/geraet'));
   }
 
-  async function speichere(teil: Record<string, unknown>) {
-    const antwort = await api.aendere<{ kameraHinweis?: string }>('/api/admin/geraet', teil);
+  /**
+   * Speichern - und eine Ablehnung des Servers auch zeigen. Vorher blieb sie
+   * unbemerkt: Eine falsche Eingabe (etwa ein Absender ohne Mailadresse)
+   * wurde nicht gespeichert, und auf dem Schirm stand gar nichts.
+   */
+  async function speichere(teil: Record<string, unknown>): Promise<boolean> {
+    let antwort: { kameraHinweis?: string } | undefined;
+    try {
+      antwort = await api.aendere<{ kameraHinweis?: string }>('/api/admin/geraet', teil);
+    } catch (fehler) {
+      setzeMeldung(`Nicht gespeichert: ${fehler instanceof Error ? fehler.message : 'unbekannter Fehler'}`);
+      await lade().catch(() => undefined);
+      return false;
+    }
     await lade();
     if (antwort?.kameraHinweis) {
       setzeMeldung(antwort.kameraHinweis);
-      return;
+      return true;
     }
     setzeMeldung('Gespeichert.');
     setTimeout(() => setzeMeldung(null), 1500);
+    return true;
   }
 
   async function kalibrierdruck() {
@@ -372,7 +388,7 @@ const AUFTRAG_STATUS: Record<string, string> = {
   laeuft: 'wird gesendet',
   gedruckt: 'an Windows übergeben',
   fehlgeschlagen: 'fehlgeschlagen',
-  verworfen: 'verworfen (Foto gelöscht)',
+  verworfen: 'verworfen',
 };
 
 const QUELLE: Record<string, string> = {
@@ -598,7 +614,7 @@ function MailKarte({
 }: {
   mail: Mail | null;
   passwortGesetzt: boolean;
-  beiSpeichern: (teil: Record<string, unknown>) => Promise<void>;
+  beiSpeichern: (teil: Record<string, unknown>) => Promise<boolean>;
 }) {
   const [entwurf, setzeEntwurf] = useState<Mail>(
     mail ?? { host: '', port: 587, benutzer: '', absender: '' },
@@ -649,8 +665,8 @@ function MailKarte({
           className="knopf"
           disabled={!entwurf.host || !entwurf.absender}
           onClick={() =>
-            void beiSpeichern({ mail: entwurf, ...(passwort ? { mailPasswort: passwort } : {}) }).then(() =>
-              setzePasswort(''),
+            void beiSpeichern({ mail: entwurf, ...(passwort ? { mailPasswort: passwort } : {}) }).then(
+              (ok) => ok && setzePasswort(''),
             )
           }
         >

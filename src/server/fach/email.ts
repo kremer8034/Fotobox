@@ -20,7 +20,8 @@ import { pruefeAdresse } from '../../shared/adresse.js';
  *  - nur schlichte Adressen (keine Listen, keine Sonderzeichen),
  *  - fuenf Versuche je Minute, hoechstens drei Mails je Adresse und Tag,
  *    200 je Veranstaltung und Tag,
- *  - nur ein Foto, das gerade eben fertig wurde - nicht jedes aus der Galerie,
+ *  - von der Ergebnisseite nur das gerade fertige Foto, aus der Galerie am
+ *    Touchscreen nur, was dort ohnehin jeder sieht (siehe darfKioskVerschicken),
  *  - fester Text, der Gast bestimmt nur die Adresse,
  *  - die Verbindung zum Mailserver ist immer verschluesselt.
  *
@@ -66,7 +67,6 @@ const JE_ADRESSE_UND_TAG = 3;
 export const FOTO_FRISCH_MS = 15 * 60_000;
 
 const zaehlerJeGeraet = new Map<string, { anzahl: number; fenster: number }>();
-
 
 /** Fuenf Versuche je Minute und Geraet. */
 export function drosselGreift(kennung: string): boolean {
@@ -192,11 +192,14 @@ export async function versende(
     )
     .run(versandId, event.id, ausgabeId, adresse, jetzt(), einwilligungstext);
 
-  // EXIF entfernen, damit Kamera- und Zeitstempel nicht in Umlauf geraten.
-  const anhang = await sharp(layoutPfad).rotate().jpeg({ quality: 92 }).toBuffer();
-  const transport = fabrik(transportOptionen(zugang));
-
+  // Alles nach dem Eintrag gehoert in den try-Block: Scheiterte vorher schon
+  // das Lesen des Layouts, blieb der Eintrag auf "wartend" stehen - und eine
+  // wartende Adresse wurde nie geloescht, auch nicht nach Ablauf der Frist.
+  let transport: Transporter | null = null;
   try {
+    // EXIF entfernen, damit Kamera- und Zeitstempel nicht in Umlauf geraten.
+    const anhang = await sharp(layoutPfad).rotate().jpeg({ quality: 92 }).toBuffer();
+    transport = fabrik(transportOptionen(zugang));
     await transport.sendMail({
       from: absenderKopf(zugang.absender, zugang.benutzer),
       // Als Objekt statt als Text: Dann wird die Adresse nicht noch einmal
@@ -213,7 +216,7 @@ export async function versende(
     holeDb().prepare("UPDATE versand SET status = 'fehlgeschlagen' WHERE id = ?").run(versandId);
     throw new Error(schwaerze((fehler as Error).message));
   } finally {
-    transport.close?.();
+    transport?.close?.();
     // Frist 0 heisst: nichts aufheben, was nicht mehr gebraucht wird.
     if (event.einstellungen.emailLoeschfristTage <= 0) loescheAdresse(versandId);
   }
@@ -262,17 +265,22 @@ function einzeilig(text: string): string {
  * Gerechnet ab der Einwilligung, die auf der Feier gegeben wurde - damit ist
  * die Zusage "spaetestens X Tage nach der Feier" immer eingehalten. Stehen
  * bleiben Zeitpunkt und Wortlaut der Einwilligung, ohne Adresse.
+ *
+ * Ein Versand, der gerade laeuft ("wartend"), bleibt unberuehrt - aber nur
+ * eine Stunde lang. Stuerzte der Server mitten im Versand ab, stand der
+ * Eintrag sonst fuer immer auf "wartend", und die Adresse blieb.
  */
 export function loescheAlteAdressen(event: Veranstaltung): number {
   const tage = Math.max(0, event.einstellungen.emailLoeschfristTage);
   const grenze = new Date(Date.now() - tage * 24 * 3600_000).toISOString();
+  const nichtMehrUnterwegs = new Date(Math.min(Date.parse(grenze), Date.now() - 3600_000)).toISOString();
   return holeDb()
     .prepare(
       `UPDATE versand SET ziel = '(geloescht)', geloescht_am = ?
         WHERE event_id = ? AND kanal = 'email' AND geloescht_am IS NULL
-          AND status != 'wartend' AND einwilligung_am <= ?`,
+          AND einwilligung_am <= ? AND (status != 'wartend' OR einwilligung_am <= ?)`,
     )
-    .run(jetzt(), event.id, grenze).changes;
+    .run(jetzt(), event.id, grenze, nichtMehrUnterwegs).changes;
 }
 
 /** Laeuft beim Start und stuendlich - die Loeschung darf nicht davon abhaengen,

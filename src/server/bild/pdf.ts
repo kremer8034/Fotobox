@@ -9,9 +9,9 @@ import type { Canvas, Druckkalibrierung } from '../../shared/typen.js';
  * Verpackt ein fertiges Layout als druckfertiges PDF.
  *
  * Der Weg ist bewusst deterministisch: Die Seite ist exakt so gross wie das
- * Papier (152,4 x 101,6 mm bei 4x6 Zoll), damit der Treiber nichts skalieren
- * muss. Zusammen mit "noscale" beim Druck stimmt die Groesse auf den
- * Millimeter.
+ * Papier (152,4 x 101,6 mm bei 4x6 Zoll), damit nichts skaliert werden muss.
+ * Gedruckt wird seit 1.0.4 nicht das PDF, sondern das Seitenbild daneben
+ * (siehe schreibeSeitenbild) - beide zeigen Pixel fuer Pixel dieselbe Seite.
  *
  * Die Druckkalibrierung wirkt nur auf das eingebettete Bild, nie auf die
  * Seitengroesse. Damit gilt sie einmal fuer alle Layouts und alle Events.
@@ -81,8 +81,7 @@ const PX_JE_MM = 300 / 25.4;
 
 /**
  * Wo das Seitenbild zu einer Druckdatei liegt: daneben im Unterordner .cache.
- * Den laesst die Uebergabe auf den USB-Stick aus - der Gastgeber bekommt die
- * PDFs, nicht zusaetzlich jedes Bild ein zweites Mal.
+ * Wie die Druckdateien selbst geht es bei der Uebergabe nicht mit.
  */
 export function seitenbildPfad(pdfPfad: string): string {
   return join(dirname(pdfPfad), '.cache', basename(pdfPfad).replace(/\.pdf$/i, '') + '.seite.jpg');

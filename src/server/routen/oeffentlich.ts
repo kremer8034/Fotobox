@@ -1,5 +1,4 @@
 import { createReadStream } from 'node:fs';
-import { stat } from 'node:fs/promises';
 import { sep } from 'node:path';
 import type { FastifyInstance } from 'fastify';
 import { findeEventNachGalerieToken, findeEventNachStatusToken } from '../fach/events.js';
@@ -161,10 +160,4 @@ export function registriereOeffentlich(app: FastifyInstance, betrieb: Betrieb): 
       },
     };
   });
-}
-
-/** Datei sicher ausliefern, nachdem der Pfad serverseitig geprueft wurde. */
-export async function sendeDatei(pfad: string) {
-  await stat(pfad);
-  return createReadStream(pfad);
 }

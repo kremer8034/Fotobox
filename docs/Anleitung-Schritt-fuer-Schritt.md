@@ -65,7 +65,7 @@ Auf der letzten Seite stehen ein oder zwei Haken:
 
 Klicke auf **„Fertigstellen“**. Nach ein paar Sekunden öffnet sich der Browser
 mit einer dunklen Seite: links oben **„Fotobox“**, darunter Übersicht,
-Veranstaltungen, Vorlagen, Filter und Gerät. **Das ist die Verwaltung — die
+Veranstaltungen, Vorlagen, Filter, WLAN & Portal und Gerät. **Das ist die Verwaltung — die
 Software ist installiert.**
 
 ## Schritt 5: digiCamControl (für die Kamera)
@@ -104,7 +104,8 @@ Du musst davon nichts tun — nur wissen, dass es passiert ist:
 
 - **Autostart:** Beim Anmelden an Windows starten Fotobox-Server und Kiosk von
   selbst. Das Fenster des Servers liegt klein in der Taskleiste.
-- **Energiesparen aus:** Bildschirm und PC schlafen am Netzteil nicht ein.
+- **Energiesparen aus:** Bildschirm und PC schlafen am Netzteil nicht ein, und
+  Windows legt den USB-Anschluss der Kamera nicht schlafen.
 - **Keine Update-Neustarts**, solange jemand angemeldet ist.
 - **Firewall-Freigabe** für die Handy-Galerie (in jedem Netzwerkprofil – Windows 11 stuft neue WLANs als „öffentlich“ ein).
 - **Desktop:** **„Fotobox starten“** (startet alles, was fehlt, und öffnet den
@@ -202,7 +203,7 @@ http://127.0.0.1:5513/?CMD=Capture
 Die Kamera muss auslösen.
 
 **Wenn eine dieser Adressen nicht funktioniert**, liegt es an der Kamera oder an
-digiCamControl — nicht an der Fotobox-Software. Gehe zurück zu Schritt 7 und
+digiCamControl — nicht an der Fotobox-Software. Gehe zurück zu Schritt 5 und
 prüfe, ob in digiCamControl beide Webserver-Haken gesetzt sind, der Port
 5513 eingetragen ist, und ob du das Programm danach neu gestartet hast.
 
@@ -211,7 +212,7 @@ prüfe, ob in digiCamControl beide Webserver-Haken gesetzt sind, der Port
 1. Die Verwaltung öffnen: Desktop-Verknüpfung **„Fotobox Verwaltung“** (oder
    Startmenü → Fotobox). Läuft der Server nicht, startet die Verknüpfung ihn
    mit — das dauert dann ein paar Sekunden länger.
-3. Links auf **„Gerät"** klicken.
+2. Links auf **„Gerät"** klicken.
 
 Oben steht der Zustand. Die Kamera muss als **bereit** gemeldet sein.
 
@@ -252,13 +253,13 @@ Selbst gezählt wird nicht mehr: Ohne PrinterInfo steht dort „unbekannt“.
 
 Bevor echtes Papier durchläuft, prüfen wir den Weg:
 
-1. Trage als Druckernamen vorübergehend **`Microsoft Print to PDF`** ein.
+1. Wähle unter **Drucker** vorübergehend **`Microsoft Print to PDF`**.
 2. Klicke auf **„Kalibrier-Testbild drucken"**.
 3. Es öffnet sich ein Fenster, das nach einem Speicherort fragt. Speichere die
    Datei irgendwo und öffne sie.
 
 Siehst du ein Bild mit Millimeterskalen an allen vier Rändern und einem roten
-Rahmen, funktioniert der Druckweg. Trage jetzt wieder den echten DNP-Namen ein.
+Rahmen, funktioniert der Druckweg. Wähle jetzt wieder den DNP-Drucker.
 
 ## Schritt 16: Kalibrieren — der einzige nötige Testdruck
 
@@ -287,7 +288,7 @@ Zwei bis drei Anläufe sind normal. Danach ist das für immer erledigt.
 ## Schritt 17: Deine PIN festlegen
 
 1. In der Verwaltung links auf **„Gerät"**.
-2. Ganz unten bei **Besitzer-PIN** eine vier- bis achtstellige Zahl eingeben.
+2. Weiter unten bei **Besitzer-PIN** eine vier- bis achtstellige Zahl eingeben.
 3. Auf **„PIN setzen"** klicken.
 
 **Merke dir diese Zahl.** Sie ist dein Zugang, wenn die Fotobox im gesperrten
@@ -317,20 +318,18 @@ Du landest automatisch auf der Detailseite.
 
 ## Schritt 19: Einstellen, was die Gäste dürfen
 
-Scrolle auf der Detailseite nach unten und setze Haken bei den Vorlagen, die zur
-Auswahl stehen sollen. Fünf Standardvorlagen sind bereits dabei.
-
-Weiter unten:
-- **Betreuer-PIN** setzen — die bekommt der Gastgeber. Sie öffnet nur die
-  Handgriffe des Alltags, nicht die Verwaltung.
-- Bei **Ausgabe** einstellen, ob gedruckt werden darf und wie viele Kopien
-  höchstens.
-- Ebenfalls bei **Ausgabe**: **Diashow** und **Gästebuch** (siehe unten
+Die Detailseite hat oben Reiter:
+- **Vorlagen & Filter:** Haken bei den Vorlagen setzen, die zur Auswahl stehen
+  sollen. Fünf Standardvorlagen sind bereits dabei.
+- **Aussehen & PIN:** die **Betreuer-PIN** setzen — die bekommt der Gastgeber.
+  Sie öffnet nur die Handgriffe des Alltags, nicht die Verwaltung.
+- **Ausgabe:** einstellen, ob gedruckt werden darf und wie viele Kopien
+  höchstens. Dort stehen auch **Diashow** und **Gästebuch** (siehe unten
   „Diashow auf einem zweiten Bildschirm“ und „Das Gästebuch“).
 
 ## Schritt 20: Der Startbereit-Check
 
-1. Auf der Detailseite auf **„Jetzt prüfen"** klicken.
+1. Auf der Detailseite (Reiter **Übersicht**) auf **„Jetzt prüfen"** klicken.
 
 Es erscheint eine Liste. Jede Zeile hat ein Zeichen:
 - **grünes ✓** — alles gut
@@ -341,7 +340,9 @@ Arbeite die roten Zeilen ab. Der Text daneben sagt, was fehlt.
 
 ## Schritt 21: Losgehen
 
-1. Auf der Detailseite oben auf **„startbereit"** klicken, dann auf **„aktiv"**.
+1. Auf der Detailseite (Reiter **Übersicht**) auf **„Als startbereit markieren"**
+   klicken, dann auf **„Veranstaltung starten"**. Ohne Besitzer-PIN geht das
+   nicht (Schritt 17).
 2. Desktop-Verknüpfung **„Fotobox starten“** doppelklicken (oder Startmenü →
    Fotobox → „Fotobox starten“).
 
@@ -356,9 +357,9 @@ Probe — mit echtem Druck, damit du Licht und Layout beurteilen kannst.
 Damit diese Testbilder nicht mitgezählt werden:
 
 1. In der Verwaltung auf die Detailseite der Veranstaltung.
-2. Auf **„Probelauf ein"** klicken.
+2. Auf **„Probelauf einschalten"** klicken.
 3. Deine Testdurchgänge machen.
-4. Danach auf **„Probelauf aus"** klicken.
+4. Danach auf **„Probelauf ausschalten"** klicken.
 
 Alles aus dem Probelauf zählt weder in die Abrechnung noch in die Gästegalerie.
 
@@ -367,8 +368,8 @@ Alles aus dem Probelauf zählt weder in die Abrechnung noch in die Gästegalerie
 Im Vollbild gibt es kein sichtbares Menü — das ist Absicht, damit Gäste nichts
 verstellen.
 
-1. Tippe **oben rechts in die äußerste Ecke** des Bildschirms und **halte zwei
-   Sekunden gedrückt**. Kurzes Antippen tut nichts.
+1. Tippe **oben rechts in die äußerste Ecke** des Bildschirms und **halte eine
+   Sekunde gedrückt**, bis sich der Ring gefüllt hat. Kurzes Antippen tut nichts.
 2. Ein Zahlenfeld erscheint. Gib deine Besitzer-PIN ein und tippe auf **OK**.
 3. Du landest im Servicemenü, nicht auf dem Windows-Desktop. Dort kannst du
    zurück zum Kiosk, die Verwaltung öffnen oder mit **„Kiosk schließen"** zum
@@ -406,14 +407,16 @@ Einwilligungstext prüfen und die Frist setzen, nach der die Adressen gelöscht
 werden. Die Box löscht sie danach selbst. Darunter stehen alle erfassten
 Adressen; bittet ein Gast um Löschung, reicht ein Klick auf **Löschen**.
 
-Damit niemand die Box zum Verschicken von Massenmails missbraucht, gilt: nur das
-gerade eben fertig gewordene Foto, höchstens drei Mails je Adresse und Tag,
+Damit niemand die Box zum Verschicken von Massenmails missbraucht, gilt: auf der
+Ergebnisseite nur das gerade fertig gewordene Foto, in der Galerie am
+Touchscreen nur, was dort ohnehin jeder sieht; höchstens drei Mails je Adresse und Tag,
 fünf Versuche je Minute, 200 Mails je Feier und Tag.
 
 ## Galerie öffnet sich beim WLAN-Beitritt (Test)
 
-Normalerweise scannen die Gäste zwei Codes: erst das WLAN, dann die Galerie.
-Mit dem **Captive Portal** geht es ohne Code: Das WLAN der Fotobox ist offen,
+Ohne Portal verbinden sich die Gäste erst selbst mit dem WLAN der Box und
+scannen dann den Galerie-Code am Startbildschirm. Mit dem **Captive Portal**
+geht es ohne Code: Das WLAN der Fotobox ist offen,
 die Gäste tippen es in ihren WLAN-Einstellungen an, und die Galerie öffnet
 sich von selbst – wie die Anmeldeseite im Hotel. Das Handy bleibt dabei über
 seine mobilen Daten online.
@@ -562,7 +565,7 @@ Gruß, wählen eine von vier Farben und tippen auf **„Ins Gästebuch“**.
 Anschauen kannst du das Gästebuch jederzeit in der Verwaltung bei **Ausgabe**
 → **„Gästebuch ansehen“**. Bei der Übergabe kommt es als PDF mit auf den Stick
 (Ordner `05_gaestebuch`): gestaltet wie ein Erinnerungsalbum – ein Deckblatt
-mit den ersten Fotos, danach je Seite zwei Fotos als eingeklebte Sofortbilder
+mit je einem Foto aus Anfang, Höhepunkt und Ende der Feier, danach je Seite zwei Fotos als eingeklebte Sofortbilder
 mit ihrem Gruß auf einer Briefkarte, dann die übrigen Fotos. Im Gästebuch stehen die fertigen
 Layouts, so wie die Gäste sie auch ausgedruckt bekommen haben – im Querformat
 wie im Hochformat.
@@ -582,9 +585,10 @@ sie selbst:
 
 - **Kamera abgesteckt oder ausgeschaltet:** Die Gäste lesen „Die Kamera meldet
   sich gerade nicht". Eine laufende Aufnahme wartet bis zu anderthalb Minuten,
-  dass die Kamera zurückkommt, und macht dann einfach weiter.
+  dass die Kamera zurückkommt, und macht dann weiter. Kommt sie nicht zurück,
+  bittet die Box die Gruppe, gleich noch einmal zu starten.
 - **Ein Foto klappt nicht** (etwa weil der Autofokus nicht greift): Die Box sagt
-  „Gleich noch einmal!" und wiederholt das Foto — bis zu dreimal.
+  „Gleich noch einmal!" und wiederholt das Foto — bis zu drei Versuche.
 - **digiCamControl stürzt ab oder hängt:** Die Fotobox startet es selbst neu.
 - **Papier leer, Drucker aus:** Die Fotos warten in der Warteschlange. Sobald
   neues Papier drin ist bzw. der Drucker wieder an ist, druckt die Box von
@@ -613,9 +617,10 @@ auch der Gastgeber benutzen.
 ## Die Bilder dem Gastgeber geben
 
 1. USB-Stick anstecken.
-2. In der Verwaltung auf die Detailseite der Veranstaltung.
-3. Bei **Übergabe an den Gastgeber** den Laufwerksbuchstaben eintragen
-   (z. B. `E:\`).
+2. In der Verwaltung auf die Detailseite der Veranstaltung, Reiter **Übergabe**.
+3. Bei **Übergabe an den Gastgeber** auf **„Ordner wählen …"** tippen und den
+   Stick (oder einen Ordner, etwa in OneDrive) auswählen – oder den
+   Laufwerksbuchstaben eintragen (z. B. `E:\`).
 4. Auf **„Jetzt übergeben"** klicken.
 
 Die Fotobox kopiert alles und prüft danach nach, ob wirklich alles angekommen
@@ -626,6 +631,11 @@ unveränderten Kamerabilder), `02_bearbeitet` (mit Filter) und `03_layouts`
 (die fertigen Bilder, wie sie gedruckt wurden) – und immer `05_gaestebuch`
 mit dem Gästebuch als PDF (und den Grüßen, falls Gäste geschrieben haben). Druckdateien, Testfotos und
 die Unterlagen der Box – Auslagen und Einstellungen – bleiben auf der Box.
+
+Die Fotos heißen nach dem Beginn der Aufnahme, z. B. `2026-12-11_20-15-03_1.jpg`
+für das erste Foto und `2026-12-11_20-15-03.jpg` für das fertige Bild dazu. So
+sieht man am Namen, wann ein Bild entstand, und der Ordner sortiert sich von
+selbst nach der Zeit.
 
 **Danach von der Box löschen:** Die Fotos gehören jetzt dem Gastgeber, nicht
 der Box, die du weiterverleihst. Vorher die Abrechnung sichern: im Reiter
@@ -655,15 +665,17 @@ bekommst du eine Datei, die sich mit Excel öffnen lässt.
 # Häufige Fragen
 
 **Muss der PC ins Internet?**
-Nur einmal bei der Installation. Danach läuft die Fotobox vollständig ohne
-Internet — Fotografieren, Filter und Drucken brauchen keine Verbindung.
+Nein. Die Setup-Datei lässt sich auch per USB-Stick mitbringen. Die Fotobox
+läuft vollständig ohne Internet — Fotografieren, Filter, Drucken und die
+Handy-Galerie brauchen keine Verbindung. Nur für Foto per E-Mail und für
+„Nach Updates suchen“ muss die Box online sein.
 
 **Alles ist winzig oder riesig auf dem Bildschirm.**
 Windows-Startknopf → Einstellungen → System → Bildschirm → **Skalierung auf
 100 %** stellen. Danach den Kiosk neu starten.
 
 **Die Fotobox startet nach dem Einschalten des PCs nicht von allein.**
-Das Installationsskript richtet das ein. Prüfe, ob du dich am PC anmelden musst
+Das Setup richtet das ein. Prüfe, ob du dich am PC anmelden musst
 — der Autostart greift erst nach der Anmeldung. Am besten die automatische
 Anmeldung in Windows einschalten.
 

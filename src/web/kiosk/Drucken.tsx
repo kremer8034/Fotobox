@@ -52,7 +52,7 @@ export function useDrucken(
           text: antwort?.druckerSteht
             ? `${eins ? 'Dein Bild ist' : `${kopien} Bilder sind`} gespeichert und ${eins ? 'wird' : 'werden'} gedruckt, sobald der Drucker wieder bereit ist. Sag bitte kurz jemandem Bescheid.`
             : vorDir >= 2
-              ? `${eins ? 'Dein Bild wird' : `${kopien} Bilder werden`} gedruckt. Vorher ${vorDir === 1 ? 'kommt noch ein Bild' : `kommen noch ${vorDir} Bilder`} aus dem Drucker – etwa ${warteMinuten(vorDir)}.`
+              ? `${eins ? 'Dein Bild wird' : `${kopien} Bilder werden`} gedruckt. Vorher kommen noch ${vorDir} Bilder aus dem Drucker – etwa ${warteMinuten(vorDir)}.`
               : eins
                 ? 'Dein Bild wird gedruckt. Du kannst es gleich am Drucker abholen.'
                 : `${kopien} Bilder werden gedruckt. Du kannst sie gleich am Drucker abholen.`,

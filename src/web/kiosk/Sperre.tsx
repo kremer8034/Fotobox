@@ -357,7 +357,7 @@ export function Servicemenue({
                     titel: 'Kiosk schließen?',
                     text:
                       'Die Fotobox-Oberfläche geht zu, und der Windows-Desktop erscheint. ' +
-                      'Zurück geht es mit einem Doppelklick auf „Kiosk starten“ ' +
+                      'Zurück geht es mit einem Doppelklick auf „Fotobox starten“ ' +
                       'oder beim nächsten Start des PCs.',
                     ja: 'Schließen',
                     aktion: () => void kioskSchliessen(),

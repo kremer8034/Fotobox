@@ -123,7 +123,6 @@ export interface KioskStart {
     akzent: string;
     qrAufStartseite: boolean;
     galerieUrl: string | null;
-    /** Laeuft das Captive Portal: der WLAN-Code, der allein zur Galerie fuehrt. */
     /** Name des offenen Fotobox-WLANs, solange das Captive Portal laeuft ('' = ohne Namen); sonst null. */
     portalWlan?: string | null;
     /** Adresse des Hintergrundbilds, null = keins. */

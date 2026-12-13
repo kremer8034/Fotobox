@@ -206,8 +206,6 @@ export function Kiosk({ navigiere }: { navigiere: (ziel: string) => void }) {
   // Alles, was der Bildschirm gerade zeigt - darueber liegt bei Bedarf der
   // Hinweis auf die verlorene Verbindung.
   const inhalt = ((): React.ReactElement => {
-
-
     if (schirm.art === 'pin') {
       return (
         <PinAbfrage

@@ -82,12 +82,6 @@ export function alleLanAdressen(): string[] {
   return kandidaten;
 }
 
-/** WLAN-QR-Code nach dem Format, das Android und iOS direkt lesen. */
-export function wlanQrText(ssid: string, passwort: string): string {
-  const maskieren = (t: string) => t.replace(/([\;,:"])/g, '\\$1');
-  return `WIFI:S:${maskieren(ssid)};T:WPA;P:${maskieren(passwort)};;`;
-}
-
 /**
  * Die Adresse der Handy-Galerie, wie sie in einen QR-Code gehoert.
  *

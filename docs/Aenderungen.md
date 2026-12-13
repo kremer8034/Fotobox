@@ -4,6 +4,74 @@ Was sich von Version zu Version ändert. Der Abschnitt einer Version erscheint
 beim Update in der Verwaltung unter „Software“ – also so schreiben, dass du
 ihn auf der Box verstehst.
 
+## 1.1.4
+
+- **Lesbare Dateinamen bei der Übergabe:** Die Fotos auf dem Stick hießen
+  bisher nach einer internen Kennung (`0c16e364-3bde-…_1.jpg`). Jetzt tragen
+  sie Datum und Uhrzeit der Aufnahme: `2026-12-11_20-15-03_1.jpg` für das
+  erste Foto, `2026-12-11_20-15-03.jpg` für das fertige Layout dazu. Damit
+  sortieren sie sich nach der Zeit, und Original, bearbeitetes Foto und
+  Layout gehören erkennbar zusammen. Auf der Box selbst ändert sich nichts,
+  deshalb bekommen auch schon vorhandene Veranstaltungen bei einer erneuten
+  Übergabe die neuen Namen. Vorher den alten Ordner auf dem Ziel löschen,
+  sonst liegen die Fotos dort doppelt.
+- **„Wartende verwerfen“ verwirft wirklich:** Unter Gerät → Druckwarteschlange
+  verworfene Aufträge kamen beim nächsten „Fortsetzen“ oder „Papier
+  gewechselt“ doch aus dem Drucker. Jetzt bleiben sie verworfen und zählen
+  auch nicht mehr gegen das Druck-Limit.
+- **Gelöschtes Foto hält die Warteschlange nicht mehr an:** Hatte ein Foto
+  einen Fehldruck (etwa bei leerer Rolle) und löschte der Gast es danach am
+  Ergebnis, holte „Papier gewechselt“ den Auftrag ohne Druckdatei zurück. Der
+  Druck scheiterte, und die Warteschlange stand wieder. Jetzt wird auch der
+  Fehldruck verworfen.
+- **E-Mail-Adressen werden auch nach einem gescheiterten Versand gelöscht:**
+  Scheiterte ein Versand, bevor die Mail rausging, oder stürzte der Server
+  währenddessen ab, blieb die Adresse für immer gespeichert. Jetzt gilt auch
+  dafür die eingestellte Löschfrist.
+- **Starten nur mit Besitzer-PIN:** Ohne Besitzer-PIN kommt am Kiosk niemand
+  mehr in die Verwaltung, sobald eine Veranstaltung läuft. Der
+  Startbereit-Check meldete das zwar, ließ sich aber mit „Trotzdem weiter“
+  übergehen. Jetzt startet keine Veranstaltung ohne Besitzer-PIN.
+- **Speichern unter „Gerät“ setzt keine angehaltene Warteschlange mehr
+  fort:** Nur ein Wechsel des Druckers gibt sie frei. Vorher reichte es,
+  etwa die Mailadresse zu ändern.
+- **Deckkraft von Bildebenen wirkt auch bei transparenten PNGs:** Ein Logo
+  oder Wasserzeichen als transparentes PNG kam trotz eingestellter Deckkraft
+  voll deckend in den Druck. Der Vorlagen-Editor zeigt die Deckkraft jetzt
+  auch selbst an – vorher sah jedes Bild dort voll deckend aus.
+- **Handys bekommen im Portal-WLAN zuverlässig eine Adresse:** Kam ein Handy
+  nach über einer Stunde zurück und war seine alte Adresse inzwischen
+  vergeben, bot die Box sie ihm trotzdem wieder an – und das Handy kam nie
+  ins WLAN. Außerdem lässt ein belegter Anschluss (etwa durch den
+  Windows-Hotspot) keine offenen Verbindungen mehr zurück.
+- **Deinstallation räumt die Portal-Freigaben mit ab:** Die drei
+  Firewall-Freigaben des Captive Portals blieben bisher nach der
+  Deinstallation offen.
+- **Gerät:** Lehnt die Box eine Eingabe ab (etwa einen Absender ohne
+  Mailadresse), steht das jetzt da – vorher passierte scheinbar nichts. Die
+  Besitzer-PIN nimmt nur noch Ziffern an, wie das Tastenfeld am Kiosk.
+- **Übersicht:** „Speicher frei“ warnt ab der eingestellten Warnschwelle
+  (Gerät → Speicher) statt fest ab 10 GB.
+- **Neue Veranstaltung:** Das vorgeschlagene Datum war kurz nach Mitternacht
+  noch das von gestern.
+- **Vorlagen-Bibliothek:** Die Fotozahl auf der Kachel zählt ausgeblendete
+  Foto-Ebenen nicht mehr mit – wie Kiosk und Veranstaltung.
+- Filternamen am Kiosk mit Umlaut: „Schwarzweiß“ und „Kühl“.
+- **Diashow auf dem Raspberry Pi:** Die Warteseite und die Anleitung nennen
+  jetzt den richtigen Grund, wenn die Diashow nicht startet – die Galerie im
+  WLAN muss an sein (mit `192.168.254.1` auch das Captive Portal). Ist nur der
+  Diashow-Schalter aus, sagt das die Diashow-Seite selbst.
+- **Kiosk schließen:** Die Rückfrage nennt jetzt das Desktop-Symbol, das es
+  wirklich gibt („Fotobox starten“).
+- **Anleitungen** an die aktuelle Verwaltung angepasst: Reiter und
+  Knopfnamen der Veranstaltung, Schloss eine Sekunde halten, Kamera-Störung,
+  Störungstest über den Task-Manager, Deinstallation entfernt auch die
+  Portal-Freigaben.
+- Aufgeräumt: zwei interne Einstellungen ohne Wirkung, ein nicht mehr
+  benutzter Zähler und Programmteile, die seit früheren Versionen nirgends
+  mehr aufgerufen wurden; veraltete Hinweise im Code und in der
+  Inbetriebnahme korrigiert.
+
 ## 1.1.3
 
 - **Herausgenommene Fotos auch nicht im Gästebuch:** Wer im Servicemenü ein

@@ -24,7 +24,8 @@ Das Setup legt das Programm nach `C:\Program Files\Fotobox` (mit eigenem
 Node.js), den Datenordner nach `C:\Users\Public\Fotobox-Daten`,
 richtet den Autostart für den angemeldeten Benutzer ein, legt die
 Firewall-Freigabe für Port 8787 (für alle Netzwerkprofile; offen nur bei eingeschalteter Galerie) an, schaltet
-Energiesparen am Netzteil ab und unterdrückt Update-Neustarts bei angemeldeten
+Energiesparen am Netzteil und das selektive USB-Energiesparen ab (damit die
+Kamera erreichbar bleibt) und unterdrückt Update-Neustarts bei angemeldeten
 Benutzern. Einzelheiten: [Installation und Updates](Installation-und-Updates.md).
 
 **Die Box braucht dafür kein Internet.**
@@ -167,7 +168,7 @@ genau 1 mm zeigen. Tut er das nicht, skaliert irgendwo doch der Treiber.
    „Bild aus Datei" einfügen, Foto-Ebenen darüber setzen.
 4. **Layout-Testdruck** aus dem Editor: Prüft die Proportionen mit Platzhaltern
    statt echter Fotos.
-5. **Zeiten prüfen** unter *Ablauf, Zeiten & Töne*. Die Vorgaben sind ein guter
+5. **Zeiten prüfen** unter *Ablauf & Töne*. Die Vorgaben sind ein guter
    Startpunkt; nach dem ersten Event weißt du, was du ändern willst.
 6. **Betreuer-PIN setzen** — die bekommt der Gastgeber.
 7. **Kurzanleitung erzeugen** (Veranstaltung → Übergabe): Sie kommt in die
@@ -197,7 +198,7 @@ Jeweils mitten in einer laufenden Sitzung:
 | Kamera-USB abziehen | Freundlicher Hinweis, keine Fehlermeldung. Nach dem Einstecken geht es weiter. |
 | Drucker ausschalten | „Dein Foto ist gespeichert…", der Auftrag bleibt in der Warteschlange. |
 | Druckerklappe öffnen | Wie oben, mit passendem Text. |
-| Server-Fenster schließen | Startet selbst neu, Event und Zähler unversehrt. |
+| Im Task-Manager den Prozess „Node.js“ (node.exe) beenden | Startet nach wenigen Sekunden selbst neu, Event und Zähler unversehrt. (Das minimierte Fenster „Fotobox Server“ dagegen nicht schließen: Darin läuft die Neustart-Schleife selbst.) |
 | Stromstecker ziehen | Nach dem Einschalten fährt die Box in den Kiosk zurück. |
 
 Damit der letzte Punkt funktioniert, im BIOS **„nach Stromrückkehr
@@ -218,9 +219,9 @@ weiter drucken"** wählen. Die wartenden Aufträge laufen dann durch.
 | Live-Bild da, aber kein Foto | Grund steht in der Verwaltung unter dem Status und im Protokoll („Die Kamera hat nicht ausgelöst …“). Meist: Objektiv auf AF statt MF, Speicherkarte voll, gesperrt oder nicht drin. Ohne erkennbaren Grund startet die Box digiCamControl nach zwei Fehlschüssen selbst neu |
 | „Die Kamera macht sich bereit" bleibt stehen | Kamera eingeschlafen: an der Kamera die automatische Abschaltung auf **Aus** stellen; Auslöser kurz antippen weckt sie |
 | Druck kommt nicht | Grund unter Gerät → Druckwarteschlange ansehen; meist ist der falsche Drucker gewählt |
-| Ausdruck beschnitten | Kalibrierung fehlt, oder der Treiber skaliert trotz `noscale` |
+| Ausdruck beschnitten | Kalibrierung fehlt (Gerät → Druckkalibrierung), oder im DNP-Treiber ist eine Skalierung statt randlos eingestellt |
 | Galerie am Handy nicht erreichbar | Galerie im Event nicht eingeschaltet, oder Handy hängt in einem anderen WLAN |
-| Weiße Seite im Browser | Oberfläche nicht gebaut — `npm run build` nachholen |
+| Weiße Seite im Browser | Oberfläche fehlt im Programmordner — das Setup noch einmal ausführen (bei einer Installation aus dem Quelltext: `npm run build`) |
 
 Bei Störungen hilft der Bildschirm **„Was ist los?"**: über das Schloss oben
 rechts erreichbar, ohne PIN. Er zeigt im Klartext, was die Box gerade meldet.

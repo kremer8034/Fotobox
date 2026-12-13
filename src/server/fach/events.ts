@@ -33,7 +33,6 @@ interface EventZeile {
   galerie_token: string;
   status_token: string;
   betreuer_pin_hash: string | null;
-  material_verbraucht: number;
   probelauf: number;
   erstellt: string;
   geschlossen_am: string | null;
@@ -50,7 +49,6 @@ function zuVeranstaltung(zeile: EventZeile): Veranstaltung {
     galerieToken: zeile.galerie_token,
     statusToken: zeile.status_token,
     betreuerPinHash: zeile.betreuer_pin_hash,
-    materialVerbraucht: zeile.material_verbraucht,
     probelauf: zeile.probelauf === 1,
     erstellt: zeile.erstellt,
     geschlossenAm: zeile.geschlossen_am,
@@ -105,8 +103,8 @@ export function erstelleEvent(
     .prepare(
       `INSERT INTO events
         (id, name, datum, ordner, status, galerie_token, status_token, betreuer_pin_hash,
-         material_verbraucht, probelauf, erstellt, geschlossen_am, einstellungen)
-       VALUES (?, ?, ?, ?, 'entwurf', ?, ?, NULL, 0, 0, ?, NULL, ?)`,
+         probelauf, erstellt, geschlossen_am, einstellungen)
+       VALUES (?, ?, ?, ?, 'entwurf', ?, ?, NULL, 0, ?, NULL, ?)`,
     )
     .run(
       id,
@@ -270,8 +268,9 @@ export function leseBetreuerPin(id: string): string | null {
 }
 
 /**
- * Kopie der Konfiguration in den Event-Ordner. Damit bleibt der Ordner auch
- * dann verstaendlich, wenn er nur noch als Datenhaufen beim Gastgeber liegt.
+ * Kopie der Konfiguration in den Event-Ordner - damit bleibt der Ordner auf
+ * der Box verstaendlich, auch ohne die Datenbank. Zum Gastgeber geht sie seit
+ * 1.1.0 nicht mehr mit (siehe uebergabe.ts).
  */
 export function schreibeEventJson(event: Veranstaltung): void {
   const pfade = eventpfade(event.ordner);

@@ -18,6 +18,7 @@ interface Status {
   materialRest: number | null;
   druckerVorrat?: { rest: number } | null;
   speicherFreiGb: number;
+  speicherWarnungGb?: number;
   aktivesEvent: { id: string; name: string; probelauf: boolean } | null;
 }
 
@@ -79,7 +80,7 @@ export function Dashboard({ navigiere }: { navigiere: (ziel: string) => void }) 
           <Kennzahl
             name="Speicher frei"
             wert={`${status.speicherFreiGb} GB`}
-            ton={status.speicherFreiGb < 10 ? 'warnung' : 'gut'}
+            ton={status.speicherFreiGb < (status.speicherWarnungGb ?? 5) ? 'warnung' : 'gut'}
           />
         </div>
         {/* Auch bei verbundener Kamera: Lehnt sie das Ausloesen ab

@@ -378,11 +378,14 @@ export function letzteAuftraege(anzahl = 15): {
     .all(anzahl) as ReturnType<typeof letzteAuftraege>;
 }
 
-/** Alle noch wartenden Auftraege verwerfen - sie werden nicht mehr gedruckt. */
 /**
  * Ein Foto wurde am Ergebnis geloescht: Was davon noch auf den Druck wartet,
  * wird nicht mehr gedruckt und nicht berechnet. Schon Gedrucktes bleibt
  * gezaehlt - das Blatt ist ja verbraucht.
+ *
+ * Auch Fehldrucke: Vorher blieben sie "fehlgeschlagen", und "Papier
+ * gewechselt" holte sie zurueck - ohne Foto (die Druckdatei war mit
+ * geloescht). Der Druck scheiterte, und die Warteschlange hielt wieder an.
  */
 export function verwirfAuftraegeVon(ausgabeId: string): number {
   return holeDb()
@@ -391,15 +394,20 @@ export function verwirfAuftraegeVon(ausgabeId: string): number {
       // nach dem endgueltigen Loeschen kennt der Auftrag sein Foto nicht mehr.
       `UPDATE druckauftraege SET status = 'verworfen', berechnen = 0,
               fehlertext = 'Nicht gedruckt: Das Foto wurde am Ergebnis gelöscht.'
-        WHERE ausgabe_id = ? AND status = 'wartend'`,
+        WHERE ausgabe_id = ? AND status IN ('wartend', 'fehlgeschlagen')`,
     )
     .run(ausgabeId).changes;
 }
 
+/**
+ * Alle noch wartenden Auftraege verwerfen - sie werden nicht mehr gedruckt.
+ * Vorher wurden sie als "fehlgeschlagen" markiert, und das naechste
+ * "Fortsetzen" oder "Papier gewechselt" druckte sie doch.
+ */
 export function verwirfWartende(): number {
   return holeDb()
     .prepare(
-      `UPDATE druckauftraege SET status = 'fehlgeschlagen', fehlertext = 'Von Hand verworfen.'
+      `UPDATE druckauftraege SET status = 'verworfen', fehlertext = 'Von Hand verworfen.'
         WHERE status = 'wartend'`,
     )
     .run().changes;

@@ -80,11 +80,15 @@ export class Leases {
   private nachMac = new Map<string, Lease>();
 
   zuteilen(mac: string, gewuenscht: string | null, jetztMs: number): string | null {
-    const eigene = this.nachMac.get(mac);
-    if (eigene) return eigene.adresse;
     const belegt = new Set(
-      [...this.nachMac.entries()].filter(([, l]) => l.bisMs > jetztMs).map(([, l]) => l.adresse),
+      [...this.nachMac.entries()].filter(([andere, l]) => andere !== mac && l.bisMs > jetztMs).map(([, l]) => l.adresse),
     );
+    // Die bisherige Adresse wieder - ausser, sie ist abgelaufen und inzwischen
+    // vergeben. Vorher bekam das Geraet sie trotzdem angeboten, die
+    // Bestaetigung scheiterte (NAK), und das Spiel begann von vorn: Es kam nie
+    // zu einer Adresse.
+    const eigene = this.nachMac.get(mac);
+    if (eigene && !belegt.has(eigene.adresse)) return eigene.adresse;
     const wunschHost = gewuenscht ? hostAnteil(gewuenscht) : null;
     if (wunschHost !== null && wunschHost >= POOL_ERSTE && wunschHost <= POOL_LETZTE && !belegt.has(gewuenscht!)) {
       return gewuenscht;
@@ -241,9 +245,16 @@ export class DhcpDienst {
     if (this.socket) return;
     const socket = createSocket({ type: 'udp4', reuseAddr: true });
     await new Promise<void>((fertig, fehler) => {
-      socket.once('error', fehler);
+      // Scheitert das Binden (Anschluss belegt), den Socket wieder schliessen:
+      // Die Steuerung versucht es alle fuenf Sekunden neu, und jeder Versuch
+      // liess sonst einen offenen Socket zurueck.
+      const beiFehler = (f: Error) => {
+        socket.close();
+        fehler(f);
+      };
+      socket.once('error', beiFehler);
       socket.bind(this.port, this.adresse, () => {
-        socket.off('error', fehler);
+        socket.off('error', beiFehler);
         socket.setBroadcast(true);
         fertig();
       });

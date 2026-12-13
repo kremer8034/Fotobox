@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import sharp from 'sharp';
 import { wendeFilterAn } from '../bild/filter.js';
 import type { FilterPreset } from '../../shared/typen.js';
@@ -67,7 +70,7 @@ describe('Filter', () => {
   });
 
   it('Sepia toent warm, statt nur grau zu machen', async () => {
-    const [r, g, b] = await pixel(
+    const [r, , b] = await pixel(
       await wendeFilterAn(await einfarbig(150, 150, 150), preset([{ op: 'tonung', farbe: '#a07850', staerke: 0.8 }]), kontext),
     );
     expect(r! - b!).toBeGreaterThan(40);
@@ -80,5 +83,21 @@ describe('Filter', () => {
       ),
     );
     expect(r2! - b2!).toBeGreaterThan(40);
+  });
+
+  it('wendet eine LUT auch nach Graustufen an - auf allen drei Farbkanaelen', async () => {
+    // Eine LUT, die jede Farbe auf Rot abbildet: Danach muss das Bild rot sein.
+    const lutOrdner = mkdtempSync(join(tmpdir(), 'fotobox-lut-'));
+    writeFileSync(join(lutOrdner, 'rot.cube'), `LUT_3D_SIZE 2\n${'1 0 0\n'.repeat(8)}`);
+    const [r, g, b] = await pixel(
+      await wendeFilterAn(
+        await einfarbig(120, 120, 120),
+        preset([{ op: 'graustufen' }, { op: 'lut', datei: 'rot.cube' }]),
+        { lutOrdner },
+      ),
+    );
+    expect(r).toBeGreaterThan(240);
+    expect(g).toBeLessThan(15);
+    expect(b).toBeLessThan(15);
   });
 });

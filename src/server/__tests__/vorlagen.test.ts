@@ -81,6 +81,19 @@ describe('Druck einer Vorlage', () => {
   });
 });
 
+describe('Deckkraft einer Bildebene', () => {
+  it('wirkt auch bei einem transparenten PNG', async () => {
+    // hg.png hat einen Alphakanal: Vorher kam es trotz 50 % voll deckend in den Druck.
+    const [r, g, b] = await farbeBei([{ id: 'b', typ: 'bild', datei: 'hg.png', x: 0, y: 0, w: 1, h: 1, deckkraft: 0.5 }], 0.5, 0.5);
+    // #ff8800 zur Haelfte ueber Weiss: etwa (255, 196, 128).
+    expect(r).toBeGreaterThan(240);
+    expect(g).toBeGreaterThan(180);
+    expect(g).toBeLessThan(210);
+    expect(b).toBeGreaterThan(110);
+    expect(b).toBeLessThan(145);
+  });
+});
+
 describe('Welches Foto wohin', () => {
   it('eine Luecke in der Nummerierung laesst keinen Platz leer', async () => {
     const ebenen = [foto('a', 1, 0.02), foto('b', 3, 0.35)];

@@ -277,7 +277,6 @@ export function bewerte(roh: Rohdiagnose, zusatz: Zusatzbefunde): PortalDiagnose
   return { windows: true, adapter, eingerichtet, bereit, zeilen };
 }
 
-/** Komplette Diagnose: Windows lesen, Vonets und Anschluesse pruefen, bewerten. */
 /**
  * Komplette Diagnose: Windows lesen, Vonets und Anschluesse pruefen, bewerten.
  *

@@ -252,7 +252,7 @@ warteseite_schreiben() {
 </main>
 <div class="hilfe">
   Warte auf die Fotobox unter <b id="adresse"></b><br>
-  Läuft die Fotobox? Ist bei der Veranstaltung die Diashow „Auf einem zweiten Bildschirm“ an?
+  Läuft die Fotobox? Ist bei der Veranstaltung die Galerie im WLAN an (mit 192.168.254.1 auch das Captive Portal)?
 </div>
 <script>
   try { document.getElementById('adresse').textContent = decodeURIComponent(location.hash.slice(1)); } catch (e) {}

@@ -56,13 +56,21 @@ async function lade(url) {
   return Buffer.from(await antwort.arrayBuffer());
 }
 
-/** Entpackt ein ZIP. Unter Windows ueber PowerShell - das tar im PATH ist dort oft das von Git und kann kein ZIP. */
+/**
+ * Entpackt ein ZIP. Unter Windows ueber PowerShell - das tar im PATH ist dort
+ * oft das von Git und kann kein ZIP. Bewusst ueber .NET statt Expand-Archive:
+ * Laeuft das Skript aus PowerShell 7 heraus (pwsh im Workflow), erbt
+ * powershell.exe dessen PSModulePath und laedt das Archiv-Modul von
+ * PowerShell 7, das unter Windows PowerShell 5.1 scheitert
+ * ("Cannot find an overload for ExtractToDirectory").
+ */
 function entpacke(zip, ordner) {
   if (WINDOWS) {
     fuehreAus('powershell.exe', [
       '-NoProfile',
       '-Command',
-      `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${ordner}' -Force`,
+      'Add-Type -AssemblyName System.IO.Compression.FileSystem; ' +
+        `[System.IO.Compression.ZipFile]::ExtractToDirectory('${zip}', '${ordner}')`,
     ], { shell: false });
   } else {
     fuehreAus('unzip', ['-q', '-o', zip, '-d', ordner]);

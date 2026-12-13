@@ -2,9 +2,9 @@
  * Drucker-Anbindung.
  *
  * Windows kann aus Node heraus nicht ohne Weiteres dialogfrei drucken. Deshalb
- * geht der Druck ueber ein Hilfsprogramm; die Schnittstelle ist so geschnitten,
- * dass spaeter ein eigener .NET-Druckhelfer daneben treten kann, ohne dass sich
- * am uebrigen Code etwas aendert.
+ * geht der Druck ueber einen Druckhelfer in der Windows-PowerShell (siehe
+ * drucker-windows.ts); in Tests und in der Entwicklung schreibt der
+ * Mock-Drucker Dateien. Die Schnittstelle trennt beides vom uebrigen Code.
  */
 
 export type DruckerZustand =

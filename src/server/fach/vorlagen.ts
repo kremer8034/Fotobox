@@ -1,9 +1,7 @@
-import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { holeDb, jetzt } from '../db/index.js';
 import {
   CANVAS_PRESETS,
-  anzahlFotos,
   type CanvasPreset,
   type Ebene,
   type Vorlage,
@@ -269,5 +267,3 @@ export function legeStandardvorlagenAn(): void {
   if (vorhanden.n > 0) return;
   for (const vorlage of standardvorlagen()) speichereVorlage(vorlage);
 }
-
-export { anzahlFotos, randomUUID as neueVorlagenId };

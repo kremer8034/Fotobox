@@ -91,7 +91,7 @@ $dcc = @(
 
 if ($dcc) {
   Gut "digiCamControl gefunden: $dcc"
-  Hinweis "Bitte einmal starten und unter Einstellungen den Webserver auf Port 5513 einschalten."
+  Hinweis "Bitte einmal starten und unter File > Settings > Webserver 'Benutze Webserver' und 'Interaktion ueber Webserver erlauben' anhaken (Port 5513)."
 } else {
   Hinweis "digiCamControl fehlt. Ohne das Programm loest die Kamera nicht aus."
   Write-Host "  Download: https://digicamcontrol.com/download"
