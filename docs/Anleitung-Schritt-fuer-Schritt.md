@@ -627,6 +627,11 @@ unveränderten Kamerabilder), `02_bearbeitet` (mit Filter) und `03_layouts`
 mit dem Gästebuch als PDF (und den Grüßen, falls Gäste geschrieben haben). Druckdateien, Testfotos und
 die Unterlagen der Box – Auslagen und Einstellungen – bleiben auf der Box.
 
+Die Fotos heißen nach dem Beginn der Aufnahme, z. B. `2026-12-11_20-15-03_1.jpg`
+für das erste Foto und `2026-12-11_20-15-03.jpg` für das fertige Bild dazu. So
+sieht man am Namen, wann ein Bild entstand, und der Ordner sortiert sich von
+selbst nach der Zeit.
+
 **Danach von der Box löschen:** Die Fotos gehören jetzt dem Gastgeber, nicht
 der Box, die du weiterverleihst. Vorher die Abrechnung sichern: im Reiter
 **Auslagen** die CSV-Datei herunterladen. Wenn der Stick geprüft ist: Veranstaltung

@@ -4,6 +4,18 @@ Was sich von Version zu Version ändert. Der Abschnitt einer Version erscheint
 beim Update in der Verwaltung unter „Software“ – also so schreiben, dass du
 ihn auf der Box verstehst.
 
+## 1.1.4
+
+- **Lesbare Dateinamen bei der Übergabe:** Die Fotos auf dem Stick hießen
+  bisher nach einer internen Kennung (`0c16e364-3bde-…_1.jpg`). Jetzt tragen
+  sie Datum und Uhrzeit der Aufnahme: `2026-12-11_20-15-03_1.jpg` für das
+  erste Foto, `2026-12-11_20-15-03.jpg` für das fertige Layout dazu. Damit
+  sortieren sie sich nach der Zeit, und Original, bearbeitetes Foto und
+  Layout gehören erkennbar zusammen. Auf der Box selbst ändert sich nichts,
+  deshalb bekommen auch schon vorhandene Veranstaltungen bei einer erneuten
+  Übergabe die neuen Namen. Vorher den alten Ordner auf dem Ziel löschen,
+  sonst liegen die Fotos dort doppelt.
+
 ## 1.1.3
 
 - **Herausgenommene Fotos auch nicht im Gästebuch:** Wer im Servicemenü ein

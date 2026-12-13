@@ -92,3 +92,13 @@ export function schliesseDb(): void {
 export function jetzt(): string {
   return new Date().toISOString();
 }
+
+/**
+ * Ein Zeitstempel aus der Datenbank als Teil eines Dateinamens, in Ortszeit:
+ * 2026-12-11_20-15-03. Sortiert alphabetisch wie zeitlich.
+ */
+export function dateiZeit(iso: string): string {
+  const d = new Date(iso);
+  const z = (n: number) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}`;
+}

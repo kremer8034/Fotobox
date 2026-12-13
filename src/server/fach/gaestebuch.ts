@@ -4,7 +4,7 @@ import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, rename, unlink, writeFile } from 'node:fs/promises';
 import { join, sep } from 'node:path';
-import { holeDb, jetzt } from '../db/index.js';
+import { dateiZeit, holeDb, jetzt } from '../db/index.js';
 import { eventpfade } from './pfade.js';
 import { MITGELIEFERT } from './schriften.js';
 import type { Veranstaltung } from '../../shared/typen.js';
@@ -649,10 +649,4 @@ function klebeband(d: PDFKit.PDFDocument, x: number, y: number, winkel: number):
     .rect(x, y, 40, 14)
     .fill(FARBE.band)
     .restore();
-}
-
-function dateiZeit(iso: string): string {
-  const d = new Date(iso);
-  const z = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}_${z(d.getHours())}-${z(d.getMinutes())}-${z(d.getSeconds())}`;
 }

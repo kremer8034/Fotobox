@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { oeffneDb, schliesseDb } from '../db/index.js';
+import { dateiZeit, holeDb, oeffneDb, schliesseDb } from '../db/index.js';
 import { schreibeGeraet } from '../db/geraet.js';
 import { legeEingebauteFilterAn } from '../fach/filter.js';
 import { legeStandardvorlagenAn } from '../fach/vorlagen.js';
@@ -73,6 +73,18 @@ describe('Uebergabe an den Gastgeber', () => {
     expect(readdirSync(join(kopie, '01_originale'))).toHaveLength(1);
     expect(readdirSync(join(kopie, '03_layouts'))).toHaveLength(1);
 
+    // Lesbare Namen: Beginn der Aufnahme, Original und Layout gehoeren zusammen.
+    const { gestartet } = holeDb()
+      .prepare('SELECT gestartet FROM sitzungen WHERE event_id = ? AND ist_test = 0 ORDER BY gestartet LIMIT 1')
+      .get(event.id) as { gestartet: string };
+    const zeit = dateiZeit(gestartet);
+    expect(zeit).toMatch(/^\d{4}-\d{2}-\d{2}_\d{2}-\d{2}-\d{2}$/);
+    expect(readdirSync(join(kopie, '01_originale'))).toEqual([`${zeit}_1.jpg`]);
+    expect(readdirSync(join(kopie, '02_bearbeitet'))).toEqual([`${zeit}_1.jpg`]);
+    expect(readdirSync(join(kopie, '03_layouts'))).toEqual([`${zeit}.jpg`]);
+    // Auf der Box bleibt alles, wie es war.
+    expect(readdirSync(join(event.ordner, '03_layouts'))[0]).not.toBe(`${zeit}.jpg`);
+
     // Der Cache gehoert nicht zur Uebergabe - und die Druckdateien auch nicht:
     // Sie sind nur die Layouts als PDF.
     expect(existsSync(join(kopie, '.cache'))).toBe(false);
@@ -113,10 +125,47 @@ describe('Uebergabe an den Gastgeber', () => {
     const kopie = join(ziel, readdirSync(ziel)[0]!);
     expect(existsSync(join(kopie, '_probelauf'))).toBe(false);
     for (const ordner of ['01_originale', '03_layouts']) {
-      const namen = readdirSync(join(kopie, ordner));
-      expect(namen.some((n) => n.startsWith(sitzung.id)), ordner).toBe(false);
-      expect(namen.length, ordner).toBeGreaterThan(0);
+      // Genau das, was auf der Box liegt - der geloeschte Durchgang fehlt.
+      expect(readdirSync(join(kopie, ordner)).length, ordner).toBe(readdirSync(join(event.ordner, ordner)).length);
     }
+  });
+
+  it('benennt zwei Aufnahmen aus derselben Sekunde verschieden', async () => {
+    const pfade = eventpfade(event.ordner, false);
+    const kamera = new MockKamera();
+    await kamera.setzeZielordner(pfade.originale);
+    const sitzungen = [];
+    for (let i = 0; i < 2; i += 1) {
+      const sitzung = starteSitzung(event, 'standard-1-quer');
+      const wartet = warteAufNeueDatei(pfade.originale, { zeitlimitMs: 10_000 });
+      await kamera.ausloesen();
+      await verbucheFoto(sitzung, event, await wartet, 1);
+      await stelleFertig(sitzung, event, null, {
+        lutOrdner: wurzel.luts,
+        vorlagenOrdner: wurzel.vorlagen,
+        kalibrierung: KALIBRIERUNG_VORGABE,
+      });
+      sitzungen.push(sitzung);
+    }
+    const gleich = '2026-12-11T19:15:03.000Z';
+    for (const sitzung of sitzungen) {
+      holeDb().prepare('UPDATE sitzungen SET gestartet = ? WHERE id = ?').run(gleich, sitzung.id);
+    }
+
+    const ziel = mkdtempSync(join(tmpdir(), 'fotobox-stick-'));
+    const ergebnis = await uebergebeAufDatentraeger(event, ziel);
+    expect(ergebnis.geprueft).toBe(true);
+
+    const kopie = join(ziel, readdirSync(ziel)[0]!);
+    const zeit = dateiZeit(gleich);
+    const layouts = readdirSync(join(kopie, '03_layouts'));
+    expect(layouts).toContain(`${zeit}.jpg`);
+    expect(layouts).toContain(`${zeit}b.jpg`);
+    const originale = readdirSync(join(kopie, '01_originale'));
+    expect(originale).toContain(`${zeit}_1.jpg`);
+    expect(originale).toContain(`${zeit}b_1.jpg`);
+    // Nichts ueberschrieben: so viele Dateien wie auf der Box.
+    expect(layouts.length).toBe(readdirSync(join(event.ordner, '03_layouts')).length);
   });
 });
 
