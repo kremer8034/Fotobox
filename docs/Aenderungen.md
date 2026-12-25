@@ -4,6 +4,16 @@ Was sich von Version zu Version ändert. Der Abschnitt einer Version erscheint
 beim Update in der Verwaltung unter „Software“ – also so schreiben, dass du
 ihn auf der Box verstehst.
 
+## 1.1.6 (in Arbeit)
+
+- **Sicherheitsupdates:** Alle mitgelieferten Bibliotheken auf dem neuesten
+  Stand ihrer Versionsreihe, darunter die Bildbearbeitung (sharp), der
+  Webserver (Fastify), der Mailversand (Nodemailer) und die Prüfung der
+  Eingaben (Zod). Damit sind alle bekannten Sicherheitslücken geschlossen.
+- **Neuestes Node.js:** Die Box bekommt jetzt immer das neueste Node.js 24
+  mit. 1.1.4 und 1.1.5 enthielten noch Node.js 24.23.0, obwohl 24.24.0 kurz
+  vorher Sicherheitslücken geschlossen hatte.
+
 ## 1.1.5
 
 - **Kiosk lässt sich nicht mehr wegwischen:** Auf dem Touchscreen konnten

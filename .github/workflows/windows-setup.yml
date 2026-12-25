@@ -38,6 +38,10 @@ jobs:
           # Diese Node-Version wird auch mitgeliefert - die Datenbank-
           # Bibliothek ist an sie gebunden.
           node-version: '24'
+          # Immer das neueste Node 24, nicht das auf dem GitHub-Rechner
+          # vorinstallierte: 1.1.4 und 1.1.5 bekamen so noch 24.23.0, obwohl
+          # 24.24.0 eine Woche vorher Sicherheitsluecken geschlossen hatte.
+          check-latest: true
           cache: npm
 
       - name: Abhaengigkeiten
