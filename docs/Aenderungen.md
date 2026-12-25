@@ -4,7 +4,7 @@ Was sich von Version zu Version ändert. Der Abschnitt einer Version erscheint
 beim Update in der Verwaltung unter „Software“ – also so schreiben, dass du
 ihn auf der Box verstehst.
 
-## 1.1.6 (in Arbeit)
+## 1.1.6
 
 - **Sicherheitsupdates:** Alle mitgelieferten Bibliotheken auf dem neuesten
   Stand ihrer Versionsreihe, darunter die Bildbearbeitung (sharp), der
